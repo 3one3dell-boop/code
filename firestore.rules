@@ -1,0 +1,120 @@
+rules_version = '2';
+
+// ============================================================
+// أوروك v2 — قواعد أمان Firestore (محادثات + قنوات + مكالمات + معرفات)
+// ============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function inChatId(chatId) {
+      return signedIn() && chatId.split('_').hasAny([request.auth.uid]);
+    }
+
+    // ---------- المستخدمون ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isMe(uid);
+      allow delete: if false;
+    }
+
+    // ---------- المعرفات (فريدة) ----------
+    match /usernames/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    // ---------- المحادثات ----------
+    match /chats/{chatId} {
+      allow read: if inChatId(chatId);
+      allow create: if inChatId(chatId)
+        && request.resource.data.members.hasAll(chatId.split('_'))
+        && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members;
+      allow update: if inChatId(chatId);
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow read: if inChatId(chatId);
+        allow create: if inChatId(chatId)
+          && request.resource.data.senderId == request.auth.uid;
+        allow update: if inChatId(chatId) && (
+          resource.data.senderId == request.auth.uid
+          || request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'deletedFor'])
+        );
+        allow delete: if false;
+      }
+    }
+
+    // ---------- وسائط المحادثات ----------
+    match /media/{id} {
+      allow read: if signedIn()
+        && resource.data.chatId.split('_').hasAny([request.auth.uid]);
+      allow create: if signedIn()
+        && request.resource.data.chatId.split('_').hasAny([request.auth.uid]);
+      allow update, delete: if false;
+    }
+
+    // ---------- القنوات ----------
+    match /channels/{channelId} {
+      allow read: if signedIn();
+      // الإنشاء: المالك هو المُنشئ وضمن الأعضاء
+      allow create: if signedIn()
+        && request.resource.data.owner == request.auth.uid
+        && request.auth.uid in request.resource.data.members;
+      // التحديث: المالك بحرية، أو أي مستخدم لتعديل members فقط (متابعة/إلغاء)
+      allow update: if signedIn() && (
+        resource.data.owner == request.auth.uid
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+      );
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /posts/{postId} {
+        allow read: if signedIn();
+        // النشر: مالك القناة فقط
+        allow create: if signedIn()
+          && get(/databases/$(database)/documents/channels/$(channelId)).data.owner == request.auth.uid
+          && request.resource.data.senderId == request.auth.uid;
+        allow delete: if signedIn()
+          && get(/databases/$(database)/documents/channels/$(channelId)).data.owner == request.auth.uid;
+        allow update: if false;
+      }
+    }
+
+    // ---------- المكالمات ----------
+    match /calls/{callId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.from == request.auth.uid
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members.size() == 2;
+      allow update: if signedIn() && request.auth.uid in resource.data.members;
+      allow delete: if false;
+
+      match /callerCandidates/{c} {
+        allow read, create: if signedIn();
+      }
+      match /calleeCandidates/{c} {
+        allow read, create: if signedIn();
+      }
+    }
+
+    // ---------- الحالات ----------
+    match /status/{uid} {
+      allow read: if signedIn();
+      allow write: if isMe(uid);
+
+      match /items/{itemId} {
+        allow read: if signedIn();
+        allow create, delete: if isMe(uid);
+        allow update: if isMe(uid)
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']);
+      }
+    }
+  }
+}

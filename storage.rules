@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// ============================================================
+// صدى — قواعد أمان Storage
+// الصقها في: Storage → Rules
+// ============================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() { return request.auth != null; }
+    function inChat(chatId) {
+      return signedIn() && chatId.split('_').hasAny([request.auth.uid]);
+    }
+
+    // صور الملفات الشخصية — كل مستخدم يرفع صورته فقط
+    match /avatars/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn()
+        && file.matches(request.auth.uid + '.*')
+        && request.resource.size < 3 * 1024 * 1024;
+    }
+
+    // وسائط المحادثات — للأطراف فقط
+    match /images/{chatId}/{file} {
+      allow read: if inChat(chatId);
+      allow write: if inChat(chatId) && request.resource.size < 8 * 1024 * 1024;
+    }
+    match /voice/{chatId}/{file} {
+      allow read: if inChat(chatId);
+      allow write: if inChat(chatId) && request.resource.size < 10 * 1024 * 1024;
+    }
+    match /files/{chatId}/{file} {
+      allow read: if inChat(chatId);
+      allow write: if inChat(chatId) && request.resource.size < 20 * 1024 * 1024;
+    }
+
+    // صور الحالات
+    match /status/{uid}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.size < 8 * 1024 * 1024;
+    }
+  }
+}

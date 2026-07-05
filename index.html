@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A0D14" id="theme-color-meta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="أوروك — تطبيق دردشة فوري: رسائل، صور، رسائل صوتية وحالات">
+<meta name="application-name" content="أوروك">
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>أوروك</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E6BFF'/%3E%3Cstop offset='1' stop-color='%2300CFE8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M36 30 v20 a14 14 0 0 0 28 0 v-20' fill='none' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='79' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== شاشة البداية Splash ===== -->
+<div id="splash" class="splash">
+  <div class="splash-logo">
+    <svg viewBox="0 0 100 100" width="90" height="90">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6BFF"/><stop offset="1" stop-color="#00CFE8"/></linearGradient></defs>
+      <rect width="100" height="100" rx="24" fill="url(#lg1)"/>
+      <path d="M36 30 v20 a14 14 0 0 0 28 0 v-20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="50" cy="79" r="5" fill="#fff"/>
+    </svg>
+    <h1>أوروك</h1>
+  </div>
+  <div class="splash-loader"><span></span><span></span><span></span></div>
+  <p class="splash-footer">من أرض أوروك · رسائل فورية</p>
+</div>
+
+<!-- ===== شريط عدم الاتصال ===== -->
+<div id="offline-bar" class="offline-bar hidden">جارٍ الاتصال...</div>
+
+<!-- ===== شاشة تسجيل الدخول ===== -->
+<div id="login-screen" class="screen hidden">
+  <div class="login-inner">
+    <svg viewBox="0 0 100 100" width="110" height="110">
+      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6BFF"/><stop offset="1" stop-color="#00CFE8"/></linearGradient></defs>
+      <rect width="100" height="100" rx="24" fill="url(#lg1)"/>
+      <path d="M36 30 v20 a14 14 0 0 0 28 0 v-20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="50" cy="79" r="5" fill="#fff"/>
+    </svg>
+    <h1>مرحباً بك في أوروك</h1>
+    <p>تواصل مع أصدقائك برسائل فورية، صور، ورسائل صوتية — ببساطة وسرعة.</p>
+    <button id="google-login-btn" class="google-btn">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span>تسجيل الدخول بحساب Google</span>
+    </button>
+    <p class="login-terms">بالمتابعة أنت توافق على شروط الاستخدام</p>
+  </div>
+</div>
+
+<!-- ===== شاشة إعداد الملف الشخصي ===== -->
+<div id="setup-screen" class="screen hidden">
+  <header class="green-header simple-header"><h2>الملف الشخصي</h2></header>
+  <div class="setup-body">
+    <p class="setup-hint">أدخل اسمك وأضف صورة لملفك الشخصي</p>
+    <div class="avatar-edit">
+      <img id="setup-avatar" src="" alt="">
+      <button id="setup-avatar-btn" class="avatar-cam" aria-label="تغيير الصورة">📷</button>
+      <input type="file" id="setup-avatar-input" accept="image/*" hidden>
+    </div>
+    <div class="field"><label>الاسم</label><input id="setup-name" type="text" maxlength="30" placeholder="اسمك"></div>
+    <div class="field"><label>المعرف (إجباري)</label><input id="setup-username" type="text" maxlength="20" placeholder="username" dir="ltr" style="text-align:left">
+      <span class="field-hint">معرفك الفريد @username — حروف إنجليزية صغيرة وأرقام و _ (3-20)</span></div>
+    <div class="field"><label>نبذة</label><input id="setup-about" type="text" maxlength="80" value="متاح"></div>
+    <button id="setup-save" class="primary-btn">متابعة</button>
+  </div>
+</div>
+
+<!-- ===== الشاشة الرئيسية ===== -->
+<div id="main-screen" class="screen hidden">
+  <header class="green-header main-header">
+    <div class="main-header-top">
+      <h1 class="app-title">أوروك</h1>
+      <div class="header-actions">
+        <button class="icon-btn" id="header-cam-btn" aria-label="كاميرا"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8-3h-2.6l-1.7-2H8.3L6.6 5H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2zm-8 12a5 5 0 110-10 5 5 0 010 10z"/></svg></button>
+        <button class="icon-btn" id="header-search-btn" aria-label="بحث"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 10-.7.7l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg></button>
+        <button class="icon-btn" id="header-menu-btn" aria-label="قائمة"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
+      </div>
+    </div>
+    <div class="search-bar hidden" id="main-search-bar">
+      <button class="icon-btn" id="main-search-close"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg></button>
+      <input id="main-search-input" type="text" placeholder="بحث...">
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="chats">المحادثات</button>
+      <button class="tab" data-tab="channels">القنوات</button>
+      <button class="tab" data-tab="status">الحالات</button>
+      <button class="tab" data-tab="calls">المكالمات</button>
+      <div class="tab-indicator"></div>
+    </nav>
+  </header>
+
+  <div class="tab-pages">
+    <!-- تبويب المحادثات -->
+    <section class="tab-page active" id="page-chats">
+      <div id="chat-list" class="chat-list">
+        <div class="skeleton-list" id="chats-skeleton">
+          <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w60"></div><div class="sk-l w90"></div></div></div>
+          <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w40"></div><div class="sk-l w80"></div></div></div>
+          <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w70"></div><div class="sk-l w60"></div></div></div>
+        </div>
+      </div>
+      <div id="chats-empty" class="empty-state hidden">
+        <p>لا توجد محادثات بعد</p>
+        <span>اضغط الزر الأخضر لبدء محادثة جديدة</span>
+      </div>
+    </section>
+
+    <!-- تبويب الحالات -->
+    <section class="tab-page" id="page-status">
+      <div class="status-my-row" id="my-status-row">
+        <div class="status-avatar-wrap"><img id="my-status-avatar" src="" alt=""><span class="status-plus">+</span></div>
+        <div class="chat-info"><div class="chat-name">حالتي</div><div class="chat-last" id="my-status-sub">اضغط لإضافة حالة جديدة</div></div>
+      </div>
+      <p class="status-section-label">التحديثات الأخيرة</p>
+      <div id="status-list"></div>
+      <div id="status-empty" class="empty-state hidden"><p>لا توجد حالات حالياً</p></div>
+    </section>
+
+    <!-- تبويب القنوات -->
+    <section class="tab-page" id="page-channels">
+      <div class="search-inline"><input id="channel-search-input" type="text" placeholder="اكتشف قنوات جديدة..."></div>
+      <p class="section-label">قنواتي</p>
+      <div id="my-channels-list"></div>
+      <div id="my-channels-empty" class="empty-state hidden"><p>ماكو قنوات بعد</p><span>اضغط الزر الذهبي لإنشاء قناتك</span></div>
+      <p class="section-label" id="discover-label">اكتشف</p>
+      <div id="discover-channels-list"></div>
+    </section>
+
+    <!-- تبويب المكالمات -->
+    <section class="tab-page" id="page-calls">
+      <div id="calls-list"></div>
+      <div id="calls-empty" class="empty-state hidden"><p>لا توجد مكالمات</p><span>افتح محادثة واضغط أيقونة السماعة 📞</span></div>
+    </section>
+  </div>
+
+  <button id="fab" class="fab" aria-label="محادثة جديدة"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zm-3 9h-4v4h-2v-4H7V9h4V5h2v4h4v2z"/></svg></button>
+
+  <!-- القائمة المنسدلة -->
+  <div id="main-dropdown" class="dropdown hidden">
+    <button data-act="profile">الملف الشخصي</button>
+    <button data-act="settings">الإعدادات</button>
+    <button data-act="logout">تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- ===== شاشة محادثة جديدة ===== -->
+<div id="newchat-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <div><h2>محادثة جديدة</h2><small id="users-count"></small></div>
+  </header>
+  <div class="search-inline"><input id="user-search-input" type="text" placeholder="ابحث عن مستخدم بالاسم..."></div>
+  <div id="users-list" class="chat-list"></div>
+</div>
+
+<!-- ===== شاشة المحادثة ===== -->
+<div id="chat-screen" class="screen slide hidden">
+  <header class="green-header chat-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <img id="chat-peer-avatar" class="header-avatar" src="" alt="">
+    <div class="chat-header-info">
+      <div id="chat-peer-name" class="chat-header-name"></div>
+      <div id="chat-peer-status" class="chat-header-status"></div>
+    </div>
+    <button class="icon-btn" id="video-call-btn" aria-label="مكالمة فيديو"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg></button>
+    <button class="icon-btn" id="voice-call-btn" aria-label="مكالمة صوتية"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></button>
+    <button class="icon-btn" id="chat-menu-btn"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
+  </header>
+
+  <div id="chat-dropdown" class="dropdown hidden">
+    <button data-act="mute">كتم المحادثة</button>
+    <button data-act="block">حظر المستخدم</button>
+    <button data-act="clear">مسح المحادثة لدي</button>
+  </div>
+
+  <div id="messages-wrap" class="messages-wrap">
+    <div id="load-more" class="load-more hidden">تحميل رسائل أقدم</div>
+    <div id="messages" class="messages"></div>
+    <div id="typing-indicator" class="typing-indicator hidden"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- شريط الرد -->
+  <div id="reply-bar" class="reply-bar hidden">
+    <div class="reply-content"><div class="reply-name" id="reply-name"></div><div class="reply-text" id="reply-text"></div></div>
+    <button class="icon-btn" id="reply-cancel">✕</button>
+  </div>
+
+  <!-- شريط الكتابة -->
+  <footer class="composer">
+    <div class="composer-field">
+      <button class="icon-btn" id="emoji-btn" aria-label="إيموجي"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-3.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm7 0a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM12 18c-2.3 0-4.3-1.5-5.1-3.5h10.2c-.8 2-2.8 3.5-5.1 3.5z"/></svg></button>
+      <input id="msg-input" type="text" placeholder="رسالة" autocomplete="off">
+      <button class="icon-btn" id="attach-btn" aria-label="مرفق"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M16.5 6v11.5a4 4 0 01-8 0V5a2.5 2.5 0 015 0v10.5a1 1 0 01-2 0V6H10v9.5a2.5 2.5 0 005 0V5a4 4 0 00-8 0v12.5a5.5 5.5 0 0011 0V6h-1.5z"/></svg></button>
+      <button class="icon-btn" id="cam-btn" aria-label="كاميرا"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8-3h-2.6l-1.7-2H8.3L6.6 5H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2z"/></svg></button>
+    </div>
+    <button id="send-btn" class="send-fab" aria-label="إرسال">
+      <svg id="mic-icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>
+      <svg id="send-icon" class="hidden" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+    <input type="file" id="image-input" accept="image/*" hidden>
+    <input type="file" id="file-input" hidden>
+  </footer>
+
+  <!-- شريط التسجيل الصوتي -->
+  <div id="record-bar" class="record-bar hidden">
+    <span class="rec-dot"></span>
+    <span id="rec-time">0:00</span>
+    <div class="rec-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="rec-hint">اترك للإرسال · اسحب للإلغاء</span>
+  </div>
+
+  <!-- لوحة الإيموجي -->
+  <div id="emoji-panel" class="emoji-panel hidden"></div>
+
+  <!-- قائمة المرفقات -->
+  <div id="attach-sheet" class="sheet hidden">
+    <button data-attach="image">🖼️ صورة</button>
+    <button data-attach="file">📄 ملف</button>
+  </div>
+</div>
+
+<!-- ===== معاينة الصورة قبل الإرسال ===== -->
+<div id="img-preview" class="overlay hidden">
+  <header class="overlay-header"><button class="icon-btn" id="img-preview-close">✕</button></header>
+  <img id="img-preview-el" src="" alt="">
+  <div class="overlay-composer">
+    <input id="img-caption" type="text" placeholder="إضافة وصف...">
+    <button id="img-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
+<!-- ===== عارض الصور ===== -->
+<div id="media-viewer" class="overlay hidden">
+  <header class="overlay-header"><button class="icon-btn" id="media-viewer-close">✕</button></header>
+  <img id="media-viewer-img" src="" alt="">
+</div>
+
+<!-- ===== قائمة خيارات الرسالة ===== -->
+<div id="msg-sheet" class="sheet hidden">
+  <button data-msg-act="reply">↩️ رد</button>
+  <button data-msg-act="copy">📋 نسخ</button>
+  <button data-msg-act="forward">↪️ إعادة توجيه</button>
+  <button data-msg-act="delete-me">🗑️ حذف لديّ</button>
+  <button data-msg-act="delete-all" class="danger hidden">🗑️ حذف لدى الجميع</button>
+</div>
+
+<!-- ===== اختيار محادثة لإعادة التوجيه ===== -->
+<div id="forward-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إعادة التوجيه إلى...</h2>
+  </header>
+  <div id="forward-list" class="chat-list"></div>
+</div>
+
+<!-- ===== إنشاء حالة ===== -->
+<div id="status-compose" class="overlay status-compose hidden">
+  <header class="overlay-header"><button class="icon-btn" id="status-compose-close">✕</button><button class="icon-btn" id="status-color-btn">🎨</button><button class="icon-btn" id="status-img-btn">🖼️</button></header>
+  <textarea id="status-text" placeholder="اكتب حالة..."></textarea>
+  <img id="status-img-preview" class="hidden" src="" alt="">
+  <button id="status-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  <input type="file" id="status-img-input" accept="image/*" hidden>
+</div>
+
+<!-- ===== عارض الحالات ===== -->
+<div id="status-viewer" class="overlay status-viewer hidden">
+  <div class="status-progress" id="status-progress"></div>
+  <header class="status-viewer-header">
+    <button class="icon-btn" id="status-viewer-close">✕</button>
+    <img id="status-viewer-avatar" class="header-avatar" src="" alt="">
+    <div><div id="status-viewer-name" class="chat-header-name"></div><div id="status-viewer-time" class="chat-header-status"></div></div>
+  </header>
+  <div id="status-viewer-body" class="status-viewer-body"></div>
+</div>
+
+<!-- ===== الملف الشخصي ===== -->
+<div id="profile-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الملف الشخصي</h2>
+  </header>
+  <div class="setup-body">
+    <div class="avatar-edit">
+      <img id="profile-avatar" src="" alt="">
+      <button id="profile-avatar-btn" class="avatar-cam">📷</button>
+      <input type="file" id="profile-avatar-input" accept="image/*" hidden>
+    </div>
+    <div class="field"><label>الاسم</label><input id="profile-name" type="text" maxlength="30"></div>
+    <div class="field"><label>المعرف</label><input id="profile-username" type="text" maxlength="20" placeholder="username" dir="ltr" style="text-align:left">
+      <span class="field-hint">حروف إنجليزية صغيرة وأرقام و _ فقط — يظهر كـ @username ويبحث عنك الآخرون بيه</span></div>
+    <div class="field"><label>النبذة</label><input id="profile-about" type="text" maxlength="80"></div>
+    <button id="profile-save" class="primary-btn">حفظ</button>
+  </div>
+</div>
+
+<!-- ===== الإعدادات ===== -->
+<div id="settings-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الإعدادات</h2>
+  </header>
+  <div class="settings-list">
+    <div class="setting-row">
+      <div><div class="setting-title">الوضع الداكن</div><div class="setting-sub" id="dark-mode-sub">تلقائي حسب النظام</div></div>
+      <select id="dark-mode-select"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">حجم الخط</div><div class="setting-sub">حجم خط الرسائل</div></div>
+      <select id="font-size-select"><option value="14">صغير</option><option value="16" selected>متوسط</option><option value="18">كبير</option></select>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">إشعارات النظام</div><div class="setting-sub">إشعارات حتى والتطبيق مغلق</div></div>
+      <button id="notif-btn" class="small-btn">تفعيل</button>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">أصوات الرسائل</div><div class="setting-sub">صوت عند الإرسال والاستلام</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-sound" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">الاهتزاز</div><div class="setting-sub">اهتزاز عند التنبيهات</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-vibrate" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">معاينة الرسائل</div><div class="setting-sub">إظهار نص الرسالة بالتنبيه</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-preview" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">المستخدمون المحظورون</div><div class="setting-sub" id="blocked-count">0</div></div>
+      <button id="unblock-all-btn" class="small-btn">إلغاء حظر الكل</button>
+    </div>
+    <p class="section-label">الخصوصية</p>
+    <div class="setting-row">
+      <div><div class="setting-title">إخفاء آخر ظهور</div><div class="setting-sub">لن يرى الآخرون وقت آخر ظهورك</div></div>
+      <label class="toggle"><input type="checkbox" id="priv-lastseen"><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <div><div class="setting-title">علامات القراءة</div><div class="setting-sub">عند الإيقاف لن تظهر ✓✓ الملونة للطرف الآخر</div></div>
+      <label class="toggle"><input type="checkbox" id="priv-receipts" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row" id="policies-row">
+      <div><div class="setting-title">الشروط وسياسة الخصوصية</div><div class="setting-sub">كيف نتعامل مع بياناتك</div></div>
+      <span>‹</span>
+    </div>
+    <div class="setting-row danger-row" id="delete-account-row">
+      <div><div class="setting-title">حذف الحساب نهائياً</div><div class="setting-sub">يحذف ملفك ومعرفك ولا يمكن التراجع</div></div>
+    </div>
+    <div class="setting-row danger-row" id="logout-row">
+      <div><div class="setting-title">تسجيل الخروج</div></div>
+    </div>
+    <p class="app-version">أوروك · الإصدار 2.0.0</p>
+  </div>
+</div>
+
+<!-- ===== إنشاء قناة ===== -->
+<div id="channel-create-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>قناة جديدة</h2>
+  </header>
+  <div class="setup-body">
+    <p class="setup-hint">القناة تنشر فيها أنت فقط ويتابعها الآخرون</p>
+    <div class="field"><label>اسم القناة</label><input id="channel-name" type="text" maxlength="40" placeholder="مثال: أخبار التقنية"></div>
+    <div class="field"><label>الوصف</label><input id="channel-desc" type="text" maxlength="120" placeholder="عن ماذا تتحدث قناتك؟"></div>
+    <button id="channel-create-save" class="primary-btn">إنشاء القناة</button>
+  </div>
+</div>
+
+<!-- ===== شاشة القناة ===== -->
+<div id="channel-screen" class="screen slide hidden">
+  <header class="green-header chat-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <div class="channel-avatar" id="channel-view-avatar">#</div>
+    <div class="chat-header-info">
+      <div id="channel-view-name" class="chat-header-name"></div>
+      <div id="channel-view-members" class="chat-header-status"></div>
+    </div>
+    <button class="follow-btn" id="channel-follow-btn">متابعة</button>
+  </header>
+  <div class="channel-desc-box" id="channel-view-desc"></div>
+  <div id="channel-posts-wrap" class="messages-wrap">
+    <div id="channel-posts" class="messages"></div>
+  </div>
+  <footer class="composer" id="channel-composer">
+    <div class="composer-field">
+      <input id="post-input" type="text" placeholder="اكتب منشوراً..." autocomplete="off">
+    </div>
+    <button id="post-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </footer>
+</div>
+
+<!-- ===== واجهة المكالمة ===== -->
+<div id="call-overlay" class="call-overlay hidden">
+  <video id="remote-video" autoplay playsinline class="hidden"></video>
+  <video id="local-video" autoplay playsinline muted class="hidden"></video>
+  <audio id="remote-audio" autoplay></audio>
+  <img id="call-avatar" class="call-avatar" src="" alt="">
+  <div id="call-name" class="call-name"></div>
+  <div id="call-state" class="call-state"></div>
+  <div class="call-actions">
+    <button class="call-btn" id="call-mute-btn" aria-label="كتم">🎙️</button>
+    <button class="call-btn hidden" id="call-cam-btn" aria-label="كاميرا">📷</button>
+    <button class="call-btn hangup" id="call-hangup-btn" aria-label="إنهاء">📵</button>
+  </div>
+</div>
+
+<!-- ===== بانر مكالمة واردة ===== -->
+<div id="incoming-banner" class="incoming-banner hidden">
+  <img id="incoming-avatar" src="" alt="">
+  <div class="incoming-info">
+    <div class="incoming-name" id="incoming-name"></div>
+    <div class="incoming-type" id="incoming-type"></div>
+  </div>
+  <div class="incoming-actions">
+    <button class="incoming-decline" id="incoming-decline">📵</button>
+    <button class="incoming-accept" id="incoming-accept">📞</button>
+  </div>
+</div>
+
+<!-- ===== خيارات صف المحادثة (تثبيت/كتم) ===== -->
+<div id="chatrow-sheet" class="sheet hidden">
+  <button data-row-act="pin">📌 تثبيت المحادثة</button>
+  <button data-row-act="mute">🔇 كتم المحادثة</button>
+  <button data-row-act="archive">🗂️ أرشفة المحادثة</button>
+</div>
+
+<!-- ===== الشروط والسياسات ===== -->
+<div id="policies-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الشروط وسياسة الخصوصية</h2>
+  </header>
+  <div class="policy-body">
+    <h3>سياسة الخصوصية</h3>
+    <p>• بياناتك (الاسم، المعرف، الصورة، الرسائل) تُخزَّن بأمان على خوادم Google Firebase ولا يطّلع عليها أحد غير أطراف المحادثة.</p>
+    <p>• الرسائل بين طرفين محمية بقواعد أمان تمنع أي مستخدم آخر من قراءتها.</p>
+    <p>• لا نبيع بياناتك ولا نشاركها مع أي جهة، ولا توجد إعلانات.</p>
+    <p>• الحالات تُحذف تلقائياً من العرض بعد 24 ساعة.</p>
+    <p>• يمكنك حذف حسابك نهائياً من الإعدادات في أي وقت، ويشمل ذلك ملفك الشخصي ومعرفك.</p>
+    <h3>شروط الاستخدام</h3>
+    <p>• يُمنع استخدام التطبيق للإساءة أو التحرش أو نشر محتوى مخالف للقانون.</p>
+    <p>• أنت مسؤول عن المحتوى الذي ترسله أو تنشره في قنواتك.</p>
+    <p>• المخالفة تعرّض الحساب للحظر من قِبل إدارة التطبيق.</p>
+    <p>• التطبيق يُقدَّم كما هو، وقد تتوفر تحديثات تحسّن الخدمة باستمرار.</p>
+    <p class="app-version">أوروك · آخر تحديث تموز 2026</p>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div id="toast" class="toast hidden"></div>
+<div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
+
+<!-- Firebase (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
