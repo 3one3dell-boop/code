@@ -9,43 +9,90 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
-    function inChatId(chatId) {
-      return signedIn() && chatId.split('_').hasAny([request.auth.uid]);
+    // حساب الإدارة الوحيد — يتحقق من بريد التوثيق مباشرة (Firebase يضمّنه بالتوكن تلقائياً)
+    function isSiteAdmin() { return signedIn() && request.auth.token.email == 'honor.padx9.313@gmail.com'; }
+
+    // ---------- أكواد OTP: ممنوع أي وصول من العملاء ----------
+    // الخادم (Admin SDK) يتجاوز القواعد ويكتب/يقرأ هنا. أي عميل ممنوع تماماً
+    // حتى لا يتمكن أحد من قراءة الأكواد المخزّنة.
+    match /otp_codes/{doc} {
+      allow read, write: if false;
+    }
+
+    // ---------- طلبات ربط بدون كلمة سر (تحتاج الخادم لإصدار Custom Token) ----------
+    // الجهاز الجديد (قد لا يكون مسجّلاً بعد) ينشئ الطلب ويستمع له؛ الجهاز المسجّل يوافق بكتابة uid.
+    // ---------- أحداث تسجيل الدخول (للوحة الأدمن) ----------
+    match /login_events/{ev} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if isSiteAdmin();
+      allow update, delete: if isSiteAdmin();
+    }
+
+    // ---------- سجل عمليات الإدارة (سحب معرّفات، وغيرها مستقبلاً) ----------
+    match /admin_logs/{doc} {
+      allow read, create: if isSiteAdmin();
+      allow update, delete: if false; // سجل ثابت، لا يُعدَّل ولا يُحذف
+    }
+
+    // ---------- أسرار التحقق بخطوتين: ممنوع أي وصول من العملاء ----------
+    // نفس نمط otp_codes بالضبط. totpSecret و recoveryCodes ما يحتاجهم أي
+    // عميل يقرأهم أبداً — التحقق كله يصير بالخادم (Admin SDK يتجاوز
+    // القواعد). قبل هذا الإصلاح كانت هذي الحقول مخزّنة بمستند users
+    // العادي (allow read: if signedIn()) — يعني أي مستخدم مسجّل دخول
+    // يقدر يقرأ سرّ أي حساب ثاني ويولّد رموز صحيحة بدون جهازه إطلاقاً.
+    match /totpSecrets/{uid} {
+      allow read, write: if false;
     }
 
     // ---------- المستخدمون ----------
+    // ملاحظة: الجلسات (sessions) تُخزَّن كحقل داخل مستند المستخدم نفسه
+    // (بدل مجموعة فرعية منفصلة) — فتعمل تلقائياً ضمن قاعدة "update" العادية
+    // دون الحاجة لأي قاعدة إضافية أو إعادة نشر.
     match /users/{uid} {
       allow read: if signedIn();
-      allow create, update: if isMe(uid);
-      allow delete: if false;
+      allow create: if isMe(uid);
+      allow update: if isMe(uid) || isSiteAdmin();
+      allow delete: if isSiteAdmin();
     }
 
     // ---------- المعرفات (فريدة) ----------
     match /usernames/{name} {
       allow read: if signedIn();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isSiteAdmin());
       allow update: if false;
     }
 
     // ---------- المحادثات ----------
+    // مهم: نتحقق من مصفوفة members الفعلية، وليس بتفكيك نص معرّف الوثيقة (chatId) —
+    // لأن معرّف Firebase (uid) نفسه ممكن يحتوي الحرف "_"، فتفكيك النص بهذا الفاصل
+    // قد يعطي نتيجة غلط رغم أن المستخدم فعلاً طرف بالمحادثة. التحقق من الحقل
+    // الفعلي "members" دقيق دائماً، ومطابق لنفس الحقل المستخدم بالاستعلام اللحظي
+    // (array-contains) فما يرفضه Firestore كقائمة/استعلام.
     match /chats/{chatId} {
-      allow read: if inChatId(chatId);
-      allow create: if inChatId(chatId)
-        && request.resource.data.members.hasAll(chatId.split('_'))
-        && request.resource.data.members.size() == 2
-        && request.auth.uid in request.resource.data.members;
-      allow update: if inChatId(chatId);
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.auth.uid in request.resource.data.members
+        && request.resource.data.members.size() == 2;
+      allow update: if signedIn() && request.auth.uid in resource.data.members;
       allow delete: if false;
 
       match /messages/{msgId} {
-        allow read: if inChatId(chatId);
-        allow create: if inChatId(chatId)
-          && request.resource.data.senderId == request.auth.uid;
-        allow update: if inChatId(chatId) && (
+        function chatMembers() { return get(/databases/$(database)/documents/chats/$(chatId)).data.members; }
+        function siteAdminUid() { return get(/databases/$(database)/documents/siteConfig/main).data.adminUid; }
+        allow read: if signedIn() && request.auth.uid in chatMembers();
+        allow create: if signedIn()
+          && request.auth.uid in chatMembers()
+          && (
+            request.resource.data.senderId == request.auth.uid
+            // رسالة ترحيب تلقائية "من حساب الدعم" — مسموحة بس داخل محادثة حساب الدعم
+            // الحقيقي نفسه (ما تصير بأي محادثة ثانية، ولا يقدر أحد ينتحل شخصية الإدارة بمكان آخر)
+            || (request.resource.data.senderId == siteAdminUid() && siteAdminUid() in chatMembers())
+          );
+        allow update: if signedIn() && request.auth.uid in chatMembers() && (
           resource.data.senderId == request.auth.uid
           || request.resource.data.diff(resource.data).affectedKeys()
-               .hasOnly(['status', 'deletedFor'])
+               .hasOnly(['status', 'deletedFor', 'reactions'])
         );
         allow delete: if false;
       }
@@ -53,37 +100,75 @@ service cloud.firestore {
 
     // ---------- وسائط المحادثات ----------
     match /media/{id} {
-      allow read: if signedIn()
-        && resource.data.chatId.split('_').hasAny([request.auth.uid]);
-      allow create: if signedIn()
-        && request.resource.data.chatId.split('_').hasAny([request.auth.uid]);
+      function mediaChatMembers() { return get(/databases/$(database)/documents/chats/$(resource.data.chatId)).data.members; }
+      function newMediaChatMembers() { return get(/databases/$(database)/documents/chats/$(request.resource.data.chatId)).data.members; }
+      allow read: if signedIn() && request.auth.uid in mediaChatMembers();
+      allow create: if signedIn() && request.auth.uid in newMediaChatMembers();
       allow update, delete: if false;
     }
 
-    // ---------- القنوات ----------
+    // ---------- القنوات والكروبات ----------
     match /channels/{channelId} {
+      function chan() { return get(/databases/$(database)/documents/channels/$(channelId)).data; }
+      function isOwner() { return chan().owner == request.auth.uid; }
+      function isAdmin() { return request.auth.uid in (chan().admins != null ? chan().admins : []); }
       allow read: if signedIn();
-      // الإنشاء: المالك هو المُنشئ وضمن الأعضاء
+      // الإنشاء: المالك هو المُنشئ وضمن الأعضاء والأدمنية
       allow create: if signedIn()
         && request.resource.data.owner == request.auth.uid
         && request.auth.uid in request.resource.data.members;
-      // التحديث: المالك بحرية، أو أي مستخدم لتعديل members فقط (متابعة/إلغاء)
+      // التحديث: المالك بحرية كاملة، أو الأدمن لإدارة الأعضاء (بدون المساس بالملكية),
+      // أو أي مستخدم لتعديل عضويته هو فقط (متابعة/انضمام/مغادرة عبر members/pending)
       allow update: if signedIn() && (
-        resource.data.owner == request.auth.uid
-        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members'])
+        isOwner()
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['members', 'admins', 'banned', 'pending', 'adminPerms', 'groupPermissions', 'tempLinks']))
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'pending'])
+        || (isSiteAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['siteBanned', 'visibility']))
       );
-      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+      allow delete: if signedIn() && (isOwner() || isSiteAdmin());
 
       match /posts/{postId} {
         allow read: if signedIn();
-        // النشر: مالك القناة فقط
+        // النشر: مالك القناة دائماً · وبالكروب أي عضو
         allow create: if signedIn()
-          && get(/databases/$(database)/documents/channels/$(channelId)).data.owner == request.auth.uid
-          && request.resource.data.senderId == request.auth.uid;
-        allow delete: if signedIn()
-          && get(/databases/$(database)/documents/channels/$(channelId)).data.owner == request.auth.uid;
-        allow update: if false;
+          && request.resource.data.senderId == request.auth.uid
+          && (
+            chan().owner == request.auth.uid
+            || isAdmin()
+            || (chan().type == 'group' && request.auth.uid in chan().members
+                && (chan().groupPermissions == null || chan().groupPermissions.sendMessages != false))
+          )
+          // رسائل النظام (انضمام/مغادرة) — المُرسِل الثابت "system"، يكفي إن الفاعل عضو حالي بالكروب
+          || (signedIn() && request.resource.data.senderId == 'system'
+              && chan().type == 'group' && request.auth.uid in chan().members);
+        // الحذف: المالك، أو صاحب المنشور نفسه (بالكروب)
+        allow delete: if signedIn() && (
+          chan().owner == request.auth.uid
+          || resource.data.senderId == request.auth.uid
+        );
+        // التحديث: لتفاعلات الرسائل (reactions) فقط — أي عضو بالقناة/الكروب
+        allow update: if signedIn()
+          && request.auth.uid in chan().members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions']);
       }
+    }
+
+    // ---------- روابط الدعوة ----------
+    // كل رابط دعوة وثيقة مستقلة معرّفها العشوائي = كود الرابط، تُحيل لقناة/كروب معيّن
+    match /invites/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && (
+          get(/databases/$(database)/documents/channels/$(request.resource.data.channelId)).data.owner == request.auth.uid
+          || request.auth.uid in get(/databases/$(database)/documents/channels/$(request.resource.data.channelId)).data.admins
+        );
+      allow delete: if signedIn() && (
+        get(/databases/$(database)/documents/channels/$(resource.data.channelId)).data.owner == request.auth.uid
+        || request.auth.uid in get(/databases/$(database)/documents/channels/$(resource.data.channelId)).data.admins
+      );
+      allow update: if false;
     }
 
     // ---------- المكالمات ----------
@@ -97,10 +182,10 @@ service cloud.firestore {
       allow delete: if false;
 
       match /callerCandidates/{c} {
-        allow read, create: if signedIn();
+        allow read, create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/calls/$(callId)).data.members;
       }
       match /calleeCandidates/{c} {
-        allow read, create: if signedIn();
+        allow read, create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/calls/$(callId)).data.members;
       }
     }
 
@@ -115,6 +200,20 @@ service cloud.firestore {
         allow update: if isMe(uid)
           || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views']);
       }
+    }
+
+    // ---------- بلاغات المستخدمين ----------
+    match /reports/{reportId} {
+      allow read: if isSiteAdmin();
+      allow create: if signedIn() && request.resource.data.reporterUid == request.auth.uid;
+      allow update, delete: if isSiteAdmin();
+    }
+
+    // ---------- إعدادات الموقع العامة (وضع الصيانة، الألوان) ----------
+    // القراءة مفتوحة للجميع (حتى قبل إكمال الدخول) لأن فحص وضع الصيانة يحتاج يشتغل بالبداية
+    match /siteConfig/{doc} {
+      allow read: if true;
+      allow write: if isSiteAdmin();
     }
   }
 }

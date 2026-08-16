@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0A0D14" id="theme-color-meta">
+<meta name="theme-color" content="#17212B" id="theme-color-meta">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,48 +13,1196 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>أوروك</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E6BFF'/%3E%3Cstop offset='1' stop-color='%2300CFE8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M36 30 v20 a14 14 0 0 0 28 0 v-20' fill='none' stroke='white' stroke-width='11' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='79' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" id="app-favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232E6BFF'/%3E%3Cstop offset='1' stop-color='%2300CFE8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Crect x='18' y='64' width='64' height='9' rx='2' fill='white'/%3E%3Crect x='26' y='53' width='48' height='9' rx='2' fill='white'/%3E%3Crect x='35' y='42' width='30' height='9' rx='2' fill='white'/%3E%3Crect x='43' y='33' width='14' height='8' rx='1.5' fill='white'/%3E%3Cpath d='M50 73 v-7 a5 5 0 0 1 10 0 v7 z' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='79' r='3' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20260816-2">
+<link rel="stylesheet" href="design-tokens.css?v=20260816-2">
+<link rel="stylesheet" href="enhancements.css?v=20260816-2">
+<link rel="stylesheet" href="polish.css?v=20260816-2">
+
+<!-- ╔══════════════════════════════════════════════════════╗ -->
+<!-- ║  أوروك — نظام التصميم المتقدم (Enhanced Design)  ║ -->
+<!-- ║  متغيرات + أساسيات + مكونات + أنيميشنات + إضافات  ║ -->
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+<style>
+/* ─────────────────────────────────────────────
+   §1 — متغيرات التصميم (Design Tokens)
+   ───────────────────────────────────────────── */
+:root {
+  --uruk-blue: #2E6BFF;
+  --uruk-blue-dark: #1B4FD6;
+  --uruk-cyan: #00CFE8;
+  --uruk-purple: #8E7CF2;
+  --uruk-red: #EC6A5E;
+  --uruk-green: #26C6A6;
+  --uruk-gold: #F5A623;
+  /* ملاحظة: هذي المتغيرات كانت ألواناً داكنة ثابتة بغض النظر عن ثيم التطبيق —
+     ربطتها الآن بمتغيرات ثيمي الفعلي (var(--surface)...) عشان تتبدّل تلقائياً
+     بين الفاتح (عاجي) والداكن حسب اختيار المستخدم، بدل ما تفرض السواد دائماً. */
+  --bg-primary: var(--bg);
+  --bg-secondary: var(--surface-2);
+  --bg-card: var(--surface);
+  --bg-elevated: var(--surface-2);
+  --bg-input: var(--surface-2);
+  --border-subtle: var(--divider);
+  --border-medium: var(--divider);
+  --border-focus: rgba(46,107,255,0.5);
+  --text-primary: var(--text);
+  --text-secondary: var(--text-2);
+  --text-muted: var(--text-2);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+  --shadow-glow-blue: 0 0 20px rgba(46,107,255,0.15);
+  --shadow-glow-cyan: 0 0 20px rgba(0,207,232,0.1);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --blur-glass: 20px;
+  --blur-heavy: 30px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─────────────────────────────────────────────
+   §2 — الأساسيات العامة (Base Reset)
+   ───────────────────────────────────────────── */
+::selection { background: rgba(46,107,255,0.35); color: #fff }
+::-moz-selection { background: rgba(46,107,255,0.35); color: #fff }
+
+::-webkit-scrollbar { width: 4px; height: 4px }
+::-webkit-scrollbar-track { background: transparent }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2) }
+* { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent }
+
+/* ─────────────────────────────────────────────
+   §3 — نظام الجسيمات (Particles System)
+   ───────────────────────────────────────────── */
+#particles-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity 1.2s ease;
+}
+#particles-canvas.active { opacity: 0.3 }
+
+/* ─────────────────────────────────────────────
+   §4 — كرات الإضاءة المحيطية (Ambient Orbs)
+   ───────────────────────────────────────────── */
+.ambient-orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(90px); pointer-events: none;
+  z-index: 0; opacity: 0; transition: opacity 1.5s ease;
+}
+.ambient-orb.active { opacity: 0.12 }
+.ambient-orb:nth-child(1) {
+  width: 320px; height: 320px;
+  background: var(--uruk-blue);
+  top: -100px; right: -100px;
+  animation: orbDrift 28s ease-in-out infinite;
+}
+.ambient-orb:nth-child(2) {
+  width: 260px; height: 260px;
+  background: var(--uruk-cyan);
+  bottom: -80px; left: -80px;
+  animation: orbDrift 24s ease-in-out infinite -10s;
+}
+.ambient-orb:nth-child(3) {
+  width: 200px; height: 200px;
+  background: var(--uruk-purple);
+  top: 45%; left: 45%;
+  transform: translate(-50%,-50%);
+  animation: orbDrift 32s ease-in-out infinite -18s;
+}
+.ambient-orb:nth-child(3).active { opacity: 0.06 }
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0,0) scale(1) }
+  20% { transform: translate(35px,-45px) scale(1.12) }
+  40% { transform: translate(-25px,30px) scale(0.92) }
+  60% { transform: translate(45px,20px) scale(1.08) }
+  80% { transform: translate(-15px,-35px) scale(0.96) }
+}
+
+/* ─────────────────────────────────────────────
+   §5 — شاشة البداية (Splash Screen)
+   ───────────────────────────────────────────── */
+.splash {
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(46,107,255,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 85%, rgba(0,207,232,0.08) 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 80%, rgba(142,124,242,0.05) 0%, transparent 40%),
+    linear-gradient(175deg, #0A1520 0%, #142233 40%, #0D1B2A 100%) !important;
+  z-index: 100;
+}
+
+.splash-logo svg, .login-brand svg, .uruk-logo-svg {
+  filter:
+    drop-shadow(0 0 15px rgba(46,107,255,0.45))
+    drop-shadow(0 0 45px rgba(0,207,232,0.15))
+    drop-shadow(0 0 80px rgba(142,124,242,0.08));
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+.splash-logo svg:hover, .login-brand svg:hover {
+  filter:
+    drop-shadow(0 0 25px rgba(46,107,255,0.6))
+    drop-shadow(0 0 60px rgba(0,207,232,0.25));
+  transform: scale(1.04);
+}
+
+.lg-tier1 { animation: tierBuild 0.5s ease-out 0.2s both; transform-origin: bottom center }
+.lg-tier2 { animation: tierBuild 0.5s ease-out 0.4s both; transform-origin: bottom center }
+.lg-tier3 { animation: tierBuild 0.5s ease-out 0.6s both; transform-origin: bottom center }
+.lg-tier4 { animation: tierBuild 0.5s ease-out 0.8s both; transform-origin: bottom center }
+.lg-arch { animation: archBuild 0.4s ease-out 1.0s both }
+.lg-dot  { animation: dotAppear 0.35s cubic-bezier(0.68,-0.55,0.27,1.55) 1.2s both }
+
+@keyframes tierBuild {
+  0% { opacity: 0; transform: translateY(18px) scaleX(0.7); filter: blur(4px) }
+  100% { opacity: 1; transform: translateY(0) scaleX(1); filter: blur(0) }
+}
+@keyframes archBuild {
+  0% { opacity: 0; transform: scaleY(0) scaleX(1.3); filter: blur(3px) }
+  100% { opacity: 1; transform: scaleY(1) scaleX(1); filter: blur(0) }
+}
+@keyframes dotAppear {
+  0% { opacity: 0; transform: scale(0) rotate(-90deg) }
+  100% { opacity: 1; transform: scale(1) rotate(0deg) }
+}
+
+.splash-logo h1 {
+  background: linear-gradient(135deg, #5EA9FF 0%, #00CFE8 40%, #8E7CF2 70%, #5EA9FF 100%);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: titleGradient 5s ease-in-out infinite;
+}
+@keyframes titleGradient {
+  0%, 100% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+}
+
+.splash-loader span {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 0 10px rgba(46,107,255,0.5), 0 0 25px rgba(0,207,232,0.15);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.splash-loader span:nth-child(2) { animation-delay: 0.15s }
+.splash-loader span:nth-child(3) { animation-delay: 0.3s }
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.5); opacity: 0.3 }
+  40% { transform: scale(1.1); opacity: 1 }
+}
+
+.splash-footer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.25) 50%, transparent 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textShimmer 4s ease-in-out infinite;
+}
+@keyframes textShimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+
+/* ─────────────────────────────────────────────
+   §6 — طبقة الانتقال (Route Transition)
+   ───────────────────────────────────────────── */
+.route-fade {
+  background: radial-gradient(ellipse at center, rgba(46,107,255,0.25) 0%, rgba(10,21,32,0.97) 65%) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 200;
+}
+
+/* ─────────────────────────────────────────────
+   §7 — بانرات الاتصال (Connection Banners)
+   ───────────────────────────────────────────── */
+.offline-banner {
+  background: linear-gradient(135deg, rgba(236,106,94,0.95), rgba(190,50,40,0.95)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(236,106,94,0.25), inset 0 1px 0 rgba(255,255,255,0.1);
+  animation: bannerSlide 0.45s var(--transition-bounce);
+  z-index: 300;
+}
+.offline-bar {
+  background: linear-gradient(135deg, rgba(46,107,255,0.92), rgba(0,207,232,0.92)) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 18px rgba(46,107,255,0.2);
+  z-index: 300;
+}
+@keyframes bannerSlide {
+  0% { transform: translateY(-100%); opacity: 0 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+
+/* ─────────────────────────────────────────────
+   §8 — شاشة تسجيل الدخول (Login Screen)
+   ───────────────────────────────────────────── */
+.login-inner {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(46,107,255,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(0,207,232,0.04) 0%, transparent 40%) !important;
+}
+.login-brand h1 {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────
+   §9 — نظام الزجاج (Glassmorphism)
+   ───────────────────────────────────────────── */
+.sheet:not(.hidden) {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(var(--blur-heavy)) saturate(1.6) !important;
+  -webkit-backdrop-filter: blur(var(--blur-heavy)) saturate(1.6) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.03) !important;
+  box-shadow: var(--shadow-lg), var(--shadow-glow-blue) !important;
+  animation: sheetUp2 0.4s var(--transition-bounce);
+}
+@keyframes sheetUp2 {
+  0% { transform: translateY(100%) scale(0.97); opacity: 0 }
+  100% { transform: translateY(0) scale(1); opacity: 1 }
+}
+/* على الكمبيوتر/الآيباد الشيت يتوسّط الشاشة (translate(50%,-50%))، لكن حركة
+   translateY أعلاه كانت تطغى مؤقتاً على التوسيط أثناء الحركة فتظهر القائمة
+   بمكان خاطئ لجزء من الثانية — أي نقرة بهالفترة تصل للخلفية المعتّمة بدل
+   الزر فتُغلق القائمة فوراً (هذا سبب "يخرج تلقائي"). نلغي الحركة هنا ونثبّت
+   التوسيط الصحيح مباشرة بدون أي حركة تتعارض معه. */
+@media (min-width:900px) {
+  .sheet:not(.hidden) {
+    animation: none !important;
+    transform: translate(50%, -50%) !important;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   §10 — نظام التموج (Ripple Effect)
+   ───────────────────────────────────────────── */
+button, .auth-choice, .setting-row, .icon-btn, .tab,
+.google-btn, .email-btn, .primary-btn, .link-btn, .small-btn, .danger-text-btn {
+  position: relative; overflow: hidden;
+}
+.ripple-effect {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+  transform: scale(0);
+  animation: ripple 0.65s ease-out forwards;
+  pointer-events: none; z-index: 10;
+}
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 1 }
+  100% { transform: scale(4); opacity: 0 }
+}
+
+/* ─────────────────────────────────────────────
+   §11 — الأزرار الأساسية (Primary Buttons)
+   ───────────────────────────────────────────── */
+.email-btn, .primary-btn, .auth-choice.primary {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-blue-dark)) !important;
+  box-shadow: 0 4px 16px rgba(46,107,255,0.3), inset 0 1px 0 rgba(255,255,255,0.12) !important;
+  transition: all var(--transition-normal) !important;
+  position: relative;
+}
+.email-btn::before, .primary-btn::before, .auth-choice.primary::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0; transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+.email-btn:hover, .primary-btn:hover, .auth-choice.primary:hover {
+  box-shadow: 0 6px 28px rgba(46,107,255,0.45), 0 0 0 3px rgba(46,107,255,0.12), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+  transform: translateY(-2px);
+}
+.email-btn:hover::before, .primary-btn:hover::before, .auth-choice.primary:hover::before { opacity: 1 }
+.email-btn:active, .primary-btn:active { transform: translateY(0) !important }
+
+/* ─────────────────────────────────────────────
+   §12 — زر Google (Google Button)
+   ───────────────────────────────────────────── */
+.google-btn {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-medium) !important;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal) !important;
+}
+.google-btn:hover {
+  background: rgba(255,255,255,0.09) !important;
+  border-color: rgba(255,255,255,0.18) !important;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────────
+   §13 — الأزرار الشبحية (Ghost Buttons)
+   ───────────────────────────────────────────── */
+.auth-choice.ghost {
+  border: 1px solid var(--border-subtle) !important;
+  background: transparent !important;
+  transition: all var(--transition-normal) !important;
+}
+.auth-choice.ghost:hover {
+  background: rgba(46,107,255,0.06) !important;
+  border-color: rgba(46,107,255,0.25) !important;
+  box-shadow: 0 0 25px rgba(46,107,255,0.06);
+}
+
+/* ─────────────────────────────────────────────
+   §14 — حقول الإدخال (Form Inputs)
+   ───────────────────────────────────────────── */
+input[type="text"], input[type="email"], input[type="password"],
+input[type="tel"], textarea, select {
+  transition: all var(--transition-normal) !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-input) !important;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.1), 0 0 25px rgba(46,107,255,0.06) !important;
+  background: rgba(255,255,255,0.06) !important;
+}
+
+/* ─────────────────────────────────────────────
+   §15 — الرأس الأخضر (Green Header)
+   ───────────────────────────────────────────── */
+.green-header {
+  box-shadow: 0 2px 10px rgba(30,20,10,.06) !important;
+  position: relative;
+}
+/* أزلنا ظل التدرّج الإضافي أسفل الشريط — كان يبيّن كبقعة داكنة غير مرغوبة
+   فوق شاشات المحادثة والقروبات على الثيم الفاتح. */
+
+/* ─────────────────────────────────────────────
+   §16 — التبويبات (Tabs)
+   ───────────────────────────────────────────── */
+.tab-indicator {
+  box-shadow: 0 0 10px rgba(255,255,255,0.25), 0 0 25px rgba(46,107,255,0.15);
+  transition: all 0.4s var(--transition-bounce) !important;
+}
+.tab {
+  transition: all var(--transition-normal) !important;
+  position: relative;
+}
+.tab.active { text-shadow: 0 0 18px rgba(255,255,255,0.35) }
+.tab::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 50%; width: 0; height: 2px;
+  background: var(--uruk-cyan);
+  border-radius: 1px; transform: translateX(-50%);
+  transition: width var(--transition-normal);
+}
+.tab.active::after { width: 20px }
+
+/* ─────────────────────────────────────────────
+   §17 — زر FAB (Floating Action Button)
+   ───────────────────────────────────────────── */
+.fab {
+  box-shadow: 0 4px 22px rgba(46,107,255,0.4), 0 0 0 0 rgba(46,107,255,0.4) !important;
+  animation: fabRing 3s ease-in-out infinite;
+  transition: all var(--transition-normal) !important;
+}
+.fab:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 8px 35px rgba(46,107,255,0.55), 0 0 0 8px rgba(46,107,255,0.1) !important;
+  animation: none;
+}
+.fab:active { transform: scale(0.95) !important }
+@keyframes fabRing {
+  0%, 100% { box-shadow: 0 4px 22px rgba(46,107,255,0.4), 0 0 0 0 rgba(46,107,255,0.4) }
+  50% { box-shadow: 0 4px 22px rgba(46,107,255,0.4), 0 0 0 12px rgba(46,107,255,0) }
+}
+
+/* ─────────────────────────────────────────────
+   §18 — زر الإرسال (Send Button)
+   ───────────────────────────────────────────── */
+.send-fab {
+  box-shadow: 0 2px 14px rgba(46,107,255,0.4) !important;
+  transition: all 0.2s ease !important;
+}
+.send-fab:hover {
+  transform: scale(1.12) !important;
+  box-shadow: 0 4px 22px rgba(46,107,255,0.6) !important;
+}
+
+/* ─────────────────────────────────────────────
+   §19 — القوائم المنسدلة (Dropdowns)
+   ───────────────────────────────────────────── */
+.dropdown:not(.hidden) {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(var(--blur-glass)) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.5) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-lg), 0 0 50px rgba(46,107,255,0.04) !important;
+  animation: dropIn 0.25s var(--transition-bounce);
+}
+@keyframes dropIn {
+  0% { transform: scale(0.92) translateY(-6px); opacity: 0 }
+  100% { transform: scale(1) translateY(0); opacity: 1 }
+}
+.dropdown button { transition: all var(--transition-fast) !important }
+.dropdown button:hover { background: rgba(46,107,255,0.1) !important; padding-right: 20px }
+
+/* ─────────────────────────────────────────────
+   §20 — مؤشر الكتابة (Typing Indicator)
+   ───────────────────────────────────────────── */
+.typing-indicator span {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 0 5px rgba(46,107,255,0.35);
+  animation: typeBounce 1.4s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.15s }
+.typing-indicator span:nth-child(3) { animation-delay: 0.3s }
+@keyframes typeBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35 }
+  30% { transform: translateY(-9px); opacity: 1 }
+}
+
+/* ─────────────────────────────────────────────
+   §21 — شريط التسجيل الصوتي (Voice Record)
+   ───────────────────────────────────────────── */
+.rec-wave i {
+  background: linear-gradient(180deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 0 3px rgba(46,107,255,0.25);
+}
+.rec-dot {
+  background: var(--uruk-red) !important;
+  box-shadow: 0 0 8px rgba(236,106,94,0.55);
+  animation: recPulse2 1s ease-in-out infinite;
+}
+@keyframes recPulse2 {
+  0%, 100% { opacity: 1; transform: scale(1) }
+  50% { opacity: 0.4; transform: scale(0.75) }
+}
+
+/* ─────────────────────────────────────────────
+   §22 — لوحة الإيموجي (Emoji Panel)
+   ───────────────────────────────────────────── */
+.emoji-panel:not(.hidden) {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(var(--blur-glass)) !important;
+  -webkit-backdrop-filter: blur(var(--blur-glass)) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 -6px 35px rgba(0,0,0,0.35) !important;
+  animation: panelUp 0.3s var(--transition-bounce);
+}
+@keyframes panelUp {
+  0% { transform: translateY(100%); opacity: 0 }
+  100% { transform: translateY(0); opacity: 1 }
+}
+
+/* ─────────────────────────────────────────────
+   §23 — شريط التفاعلات (Reaction Bar)
+   ───────────────────────────────────────────── */
+.reaction-bar button {
+  transition: all 0.2s var(--transition-bounce) !important;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+.reaction-bar button:hover {
+  transform: scale(1.4) translateY(-5px) !important;
+  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+}
+
+/* ─────────────────────────────────────────────
+   §24 — بطاقة الحساب (Account Card)
+   ───────────────────────────────────────────── */
+.ac-card {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(var(--blur-heavy)) !important;
+  -webkit-backdrop-filter: blur(var(--blur-heavy)) !important;
+  border: 1px solid var(--border-medium) !important;
+  box-shadow: var(--shadow-lg), 0 0 70px rgba(46,107,255,0.06) !important;
+  animation: cardPop 0.5s var(--transition-bounce);
+}
+@keyframes cardPop {
+  0% { transform: scale(0.85) translateY(25px); opacity: 0 }
+  100% { transform: scale(1) translateY(0); opacity: 1 }
+}
+.ac-check svg { filter: drop-shadow(0 0 12px rgba(46,107,255,0.45)) }
+.ac-number-box {
+  background: rgba(46,107,255,0.06) !important;
+  border: 1px solid rgba(46,107,255,0.15) !important;
+  box-shadow: inset 0 0 25px rgba(46,107,255,0.03);
+}
+
+/* ─────────────────────────────────────────────
+   §25 — الهيكل العظمي (Skeleton Loader)
+   ───────────────────────────────────────────── */
+.sk-row { animation: skRow 0.4s ease-out both }
+.sk-row:nth-child(2) { animation-delay: 0.08s }
+.sk-row:nth-child(3) { animation-delay: 0.16s }
+.sk-av, .sk-l {
+  animation: skShimmer 2s ease-in-out infinite !important;
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.03) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 75%
+  ) !important;
+  background-size: 200% 100% !important;
+}
+@keyframes skShimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+@keyframes skRow { 0% { opacity: 0; transform: translateX(8px) } 100% { opacity: 1; transform: translateX(0) } }
+
+/* ─────────────────────────────────────────────
+   §26 — الأوفرلاي (Overlays)
+   ───────────────────────────────────────────── */
+.overlay:not(.hidden) {
+  background: rgba(8,12,22,0.96) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.overlay-header {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent) !important;
+}
+
+/* ─────────────────────────────────────────────
+   §27 — انتقالات الشاشات (Screen Transitions)
+   ───────────────────────────────────────────── */
+.screen:not(.hidden) { animation: screenIn2 0.3s ease-out }
+.screen.slide:not(.hidden) { animation: slideIn 0.3s var(--transition-smooth) }
+@keyframes screenIn2 { 0% { opacity: 0; transform: translateY(6px) } 100% { opacity: 1; transform: translateY(0) } }
+@keyframes slideIn { 0% { opacity: 0; transform: translateX(-25px) } 100% { opacity: 1; transform: translateX(0) } }
+
+/* ─────────────────────────────────────────────
+   §28 — صفوف الإعدادات (Settings Rows)
+   ───────────────────────────────────────────── */
+.setting-row {
+  transition: all var(--transition-fast) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.03) !important;
+}
+.setting-row:hover { background: rgba(46,107,255,0.05) !important }
+
+.settings-profile-row {
+  background: linear-gradient(135deg, rgba(46,107,255,0.07), rgba(0,207,232,0.04)) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal) !important;
+}
+.settings-profile-row:hover {
+  box-shadow: var(--shadow-md), 0 0 25px rgba(46,107,255,0.06);
+  transform: translateY(-1px);
+}
+.settings-profile-avatar {
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.25), var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+.settings-profile-row:hover .settings-profile-avatar {
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.45), var(--shadow-md);
+}
+
+/* ─────────────────────────────────────────────
+   §29 — الأيقونات (Icon Buttons)
+   ───────────────────────────────────────────── */
+.icon-btn {
+  transition: all var(--transition-fast) !important;
+  border-radius: 50% !important;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.08) !important; transform: scale(1.1) }
+.icon-btn:active { transform: scale(0.9) }
+
+/* ─────────────────────────────────────────────
+   §30 — الصور الرمزية (Avatars)
+   ───────────────────────────────────────────── */
+.avatar-edit img, .header-avatar {
+  box-shadow: 0 0 0 2px rgba(46,107,255,0.15), var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+.avatar-edit:hover img {
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.35), var(--shadow-md);
+}
+
+/* ─────────────────────────────────────────────
+   §31 — فواصل الأقسام (Section Labels)
+   ───────────────────────────────────────────── */
+.section-label, .status-section-label {
+  position: relative; padding-right: 18px !important;
+}
+.section-label::before, .status-section-label::before {
+  content: ''; position: absolute;
+  right: 0; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 55%; border-radius: 2px;
+  background: linear-gradient(180deg, var(--uruk-blue), var(--uruk-cyan));
+  box-shadow: 0 0 6px rgba(46,107,255,0.35);
+}
+
+/* ─────────────────────────────────────────────
+   §32 — بطاقات الحقول (Field Cards)
+   ───────────────────────────────────────────── */
+.field-card {
+  background: rgba(255,255,255,0.02) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+.field-card:hover {
+  border-color: rgba(46,107,255,0.12) !important;
+  box-shadow: var(--shadow-md), 0 0 30px rgba(46,107,255,0.03);
+}
+
+/* ─────────────────────────────────────────────
+   §33 — أيقونة البطل (Hero Icon)
+   ───────────────────────────────────────────── */
+.hero-icon { animation: heroFloat 3.5s ease-in-out infinite }
+@keyframes heroFloat { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+
+/* ─────────────────────────────────────────────
+   §34 — فحص الروبوت (Robot Check)
+   ───────────────────────────────────────────── */
+.robot-check-box { transition: all 0.3s var(--transition-bounce) !important }
+.robot-check input:checked + .robot-check-box {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 0 12px rgba(46,107,255,0.35);
+  transform: scale(1.12);
+}
+
+/* ─────────────────────────────────────────────
+   §36 — أدوات الحالات (Status Tools)
+   ───────────────────────────────────────────── */
+.status-toolbar {
+  background: rgba(18,28,42,0.92) !important;
+  backdrop-filter: blur(var(--blur-glass)) !important;
+  -webkit-backdrop-filter: blur(var(--blur-glass)) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+.status-tool-btn { transition: all 0.25s var(--transition-bounce) !important }
+.status-tool-btn:hover { transform: scale(1.18) !important; background: rgba(46,107,255,0.12) !important }
+.status-send-fab { box-shadow: 0 2px 14px rgba(46,107,255,0.45) !important; transition: all 0.2s ease !important }
+.status-send-fab:hover { transform: scale(1.12) !important; box-shadow: 0 4px 22px rgba(46,107,255,0.65) !important }
+.status-shutter {
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.25), var(--shadow-md) !important;
+  transition: all 0.2s ease !important;
+}
+.status-shutter:hover { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(255,255,255,0.45), var(--shadow-lg) !important }
+.status-shutter:active { transform: scale(0.9); background: #fff !important }
+
+.status-viewer { background: rgba(4,6,12,0.98) !important }
+.status-viewer-header { background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent) !important }
+
+/* ─────────────────────────────────────────────
+   §37 — نظام الإشعارات (Toast System)
+   ───────────────────────────────────────────── */
+.toast-container {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 999999; display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none; width: 90%; max-width: 380px;
+}
+.toast {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 20px; color: var(--text-primary);
+  font-family: 'Tajawal', sans-serif; font-size: 14px;
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(46,107,255,0.04);
+  animation: toastIn 0.4s var(--transition-bounce), toastOut 0.3s ease-in forwards;
+  animation-delay: 0s, 3.2s;
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 10px;
+}
+.toast.toast-success { border-color: rgba(38,198,166,0.25); }
+.toast.toast-error { border-color: rgba(236,106,94,0.25); }
+.toast.toast-info { border-color: rgba(46,107,255,0.25); }
+.toast.toast-warning { border-color: rgba(245,166,35,0.3); }
+.toast-icon { font-size: 18px; flex-shrink: 0 }
+@keyframes toastIn { 0% { transform: translateY(-25px) scale(0.92); opacity: 0 } 100% { transform: translateY(0) scale(1); opacity: 1 } }
+@keyframes toastOut { 0% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(-15px); opacity: 0 } }
+
+/* ─────────────────────────────────────────────
+   §38 — Toggle Switch
+   ───────────────────────────────────────────── */
+.toggle .knob { transition: all 0.3s var(--transition-bounce) !important }
+.toggle input:checked + .knob { box-shadow: 0 0 8px rgba(46,107,255,0.35) }
+
+/* ─────────────────────────────────────────────
+   §39 — التحقق بخطوتين (2FA Steps)
+   ───────────────────────────────────────────── */
+.twofa-step {
+  transition: all var(--transition-normal);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.twofa-step:hover { background: rgba(255,255,255,0.02); border-color: var(--border-medium) }
+.twofa-step-num {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 0 10px rgba(46,107,255,0.25);
+}
+.twofa-step-check { transition: all 0.4s var(--transition-bounce) }
+
+/* ─────────────────────────────────────────────
+   §40 — رسائل الخطأ (Error Messages)
+   ───────────────────────────────────────────── */
+.email-login-msg {
+  border-radius: var(--radius-sm) !important;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.email-login-msg:not(.hidden) { animation: msgShake 0.4s ease }
+@keyframes msgShake {
+  0%, 100% { transform: translateX(0) }
+  15% { transform: translateX(-6px) }
+  30% { transform: translateX(6px) }
+  45% { transform: translateX(-4px) }
+  60% { transform: translateX(4px) }
+  75% { transform: translateX(-2px) }
+}
+
+/* ─────────────────────────────────────────────
+   §41 — الملصقات (Stickers)
+   ───────────────────────────────────────────── */
+.sticker-grid > * {
+  transition: all 0.2s var(--transition-bounce) !important;
+  cursor: grab;
+}
+.sticker-grid > *:hover { transform: scale(1.25); filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)) }
+.sticker-grid > *:active { transform: scale(0.92); cursor: grabbing }
+
+/* ─────────────────────────────────────────────
+   §42 — سجل الأمان (Security Log)
+   ───────────────────────────────────────────── */
+#security-log-list > div, #trusted-devices-list > div {
+  transition: all var(--transition-fast);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+#security-log-list > div:hover, #trusted-devices-list > div:hover {
+  background: rgba(46,107,255,0.03);
+}
+
+/* ─────────────────────────────────────────────
+   §43 — الحالات الفارغة (Empty States)
+   ───────────────────────────────────────────── */
+.empty-state:not(.hidden) { animation: emptyIn 0.5s ease-out }
+@keyframes emptyIn { 0% { opacity: 0; transform: translateY(12px) } 100% { opacity: 1; transform: translateY(0) } }
+
+/* ─────────────────────────────────────────────
+   §44 — شريط الرد (Reply Bar)
+   ───────────────────────────────────────────── */
+.reply-bar:not(.hidden) {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(46,107,255,0.15) !important;
+  box-shadow: 0 -4px 18px rgba(0,0,0,0.18) !important;
+  animation: replyUp 0.3s var(--transition-bounce);
+}
+@keyframes replyUp { 0% { transform: translateY(100%); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+
+/* ─────────────────────────────────────────────
+   §45 — شريط التحميل (Load More)
+   ───────────────────────────────────────────── */
+.load-more {
+  background: linear-gradient(135deg, rgba(46,107,255,0.12), rgba(0,207,232,0.08)) !important;
+  border: 1px solid rgba(46,107,255,0.15) !important;
+  border-radius: var(--radius-xl) !important;
+  backdrop-filter: blur(8px);
+  transition: all var(--transition-normal);
+}
+.load-more:hover {
+  background: linear-gradient(135deg, rgba(46,107,255,0.2), rgba(0,207,232,0.12)) !important;
+  box-shadow: 0 0 18px rgba(46,107,255,0.1);
+}
+
+/* ─────────────────────────────────────────────
+   §46 — شريط الكتابة (Composer)
+   ───────────────────────────────────────────── */
+.composer {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(14px) !important; -webkit-backdrop-filter: blur(14px) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+.composer-field {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-xl) !important;
+  transition: all var(--transition-normal) !important;
+}
+.composer-field:focus-within {
+  border-color: rgba(46,107,255,0.25) !important;
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.06), 0 0 18px rgba(46,107,255,0.04) !important;
+  background: rgba(255,255,255,0.06) !important;
+}
+
+/* ─────────────────────────────────────────────
+   §47 — ربط الجهاز (Link Device)
+   ───────────────────────────────────────────── */
+.link-device-btn {
+  background: linear-gradient(135deg, rgba(46,107,255,0.08), rgba(0,207,232,0.04)) !important;
+  border: 1px dashed rgba(46,107,255,0.25) !important;
+  border-radius: var(--radius-md) !important;
+  transition: all var(--transition-normal) !important;
+}
+.link-device-btn:hover {
+  background: linear-gradient(135deg, rgba(46,107,255,0.12), rgba(0,207,232,0.08)) !important;
+  border-color: rgba(46,107,255,0.45) !important;
+}
+
+/* ─────────────────────────────────────────────
+   §48 — حقول PIN
+   ───────────────────────────────────────────── */
+.otp-input { letter-spacing: 8px !important; font-size: 20px !important; transition: all var(--transition-normal) !important }
+.otp-input:focus { border-color: rgba(142,124,242,0.45) !important; box-shadow: 0 0 0 3px rgba(142,124,242,0.1), 0 0 18px rgba(142,124,242,0.06) !important }
+
+/* ─────────────────────────────────────────────
+   §49 — معاينة الملفات (File Preview)
+   ───────────────────────────────────────────── */
+.file-preview-list > div {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  transition: all var(--transition-fast);
+}
+.file-preview-list > div:hover { border-color: rgba(46,107,255,0.15) !important; background: rgba(255,255,255,0.05) !important }
+
+/* ─────────────────────────────────────────────
+   §50 — مشاهدات الحالة (Status Views)
+   ───────────────────────────────────────────── */
+.status-viewers-list > div { transition: all var(--transition-fast) }
+.status-viewers-list > div:hover { background: rgba(255,255,255,0.03) }
+
+/* ─────────────────────────────────────────────
+   §51 — حالتي (My Status)
+   ───────────────────────────────────────────── */
+.status-my-row { transition: all var(--transition-fast); border-radius: var(--radius-md) }
+.status-my-row:hover { background: rgba(255,255,255,0.03) }
+.status-avatar-wrap { position: relative }
+.status-avatar-wrap img { border-radius: 50%; box-shadow: 0 0 0 2px rgba(46,107,255,0.25) }
+.status-plus {
+  background: linear-gradient(135deg, var(--uruk-blue), var(--uruk-cyan)) !important;
+  box-shadow: 0 2px 8px rgba(46,107,255,0.35);
+  transition: all var(--transition-fast);
+}
+.status-my-row:hover .status-plus { transform: scale(1.18); box-shadow: 0 4px 14px rgba(46,107,255,0.55) }
+
+/* ─────────────────────────────────────────────
+   §52 — حقول البحث (Search Fields)
+   ───────────────────────────────────────────── */
+.search-inline input {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
+  transition: all var(--transition-normal) !important;
+}
+.search-inline input:focus {
+  border-color: rgba(46,107,255,0.25) !important;
+  box-shadow: 0 0 0 3px rgba(46,107,255,0.06) !important;
+  background: rgba(255,255,255,0.06) !important;
+}
+.search-bar {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: blur(10px) !important;
+  animation: searchIn 0.25s ease;
+}
+@keyframes searchIn { 0% { opacity: 0; transform: translateY(-8px) } 100% { opacity: 1; transform: translateY(0) } }
+.search-bar input { background: var(--bg-input) !important; border-radius: var(--radius-sm) !important }
+
+/* ─────────────────────────────────────────────
+   §53 — عناصر الخطر (Danger Elements)
+   ───────────────────────────────────────────── */
+.danger-text-btn { transition: all var(--transition-fast) !important }
+.danger-text-btn:hover { background: rgba(236,106,94,0.08) !important }
+.danger-row { transition: all var(--transition-fast) !important }
+.danger-row:hover { background: rgba(236,106,94,0.06) !important }
+
+/* ─────────────────────────────────────────────
+   §54 — جلسات وأمان (Sessions & Security)
+   ───────────────────────────────────────────── */
+.sessions-intro {
+  background: linear-gradient(135deg, rgba(46,107,255,0.05), rgba(0,207,232,0.03)) !important;
+  border: 1px solid rgba(46,107,255,0.08) !important;
+  border-radius: var(--radius-md) !important;
+}
+.sec-note { border-right: 3px solid rgba(46,107,255,0.25) !important; padding-right: 12px !important }
+
+/* ─────────────────────────────────────────────
+   §55 — ظهور تدريجي (Reveal Animation)
+   ───────────────────────────────────────────── */
+.reveal-on-view { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease, transform 0.4s ease }
+.reveal-on-view.revealed { opacity: 1; transform: translateY(0) }
+
+/* ─────────────────────────────────────────────
+   §56 — شريط تقدم الحالات
+   ───────────────────────────────────────────── */
+.status-progress span { box-shadow: 0 0 6px rgba(255,255,255,0.25); transition: width 0.1s linear }
+
+/* ─────────────────────────────────────────────
+   §57 — استجابة الشاشات الصغيرة
+   ───────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .ambient-orb.active:nth-child(1) { width: 200px; height: 200px }
+  .ambient-orb.active:nth-child(2) { width: 170px; height: 170px }
+  .ambient-orb.active:nth-child(3) { width: 140px; height: 140px }
+}
+
+/* ─────────────────────────────────────────────
+   §58 — وضع تقليل الحركة
+   ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ambient-orb { display: none !important }
+  #particles-canvas { display: none !important }
+}
+</style>
+
+<link rel="stylesheet" href="revamp.css?v=20260816-1">
+<link rel="stylesheet" href="quality-layer.css?v=20260816-2">
 </head>
 <body>
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ===== مؤشر انقطاع الاتصال ===== -->
 
 <!-- ===== شاشة البداية Splash ===== -->
-<div id="splash" class="splash">
-  <div class="splash-logo">
-    <svg viewBox="0 0 100 100" width="90" height="90">
-      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6BFF"/><stop offset="1" stop-color="#00CFE8"/></linearGradient></defs>
-      <rect width="100" height="100" rx="24" fill="url(#lg1)"/>
-      <path d="M36 30 v20 a14 14 0 0 0 28 0 v-20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="50" cy="79" r="5" fill="#fff"/>
-    </svg>
-    <h1>أوروك</h1>
-  </div>
-  <div class="splash-loader"><span></span><span></span><span></span></div>
-  <p class="splash-footer">من أرض أوروك · رسائل فورية</p>
-</div>
+<canvas id="particles-canvas"></canvas>
+<div class="ambient-orb"></div>
+<div class="ambient-orb"></div>
+<div class="ambient-orb"></div>
+<!-- ===== طبقة الانتقال السلس بين الشاشات (تسجيل خروج/دخول) ===== -->
+<div id="route-fade" class="route-fade"></div>
+
 
 <!-- ===== شريط عدم الاتصال ===== -->
 <div id="offline-bar" class="offline-bar hidden">جارٍ الاتصال...</div>
 
+<!-- ===== دخول مرفوض للوحة الإدارة ===== -->
+<div id="admin-denied-screen" class="screen hidden">
+  <div class="login-inner">
+    <div class="hero-icon" style="--hc:#EC6A5E"><i class="hero-ico" data-icon="block"></i></div>
+    <h1>هذا الحساب غير مخوّل</h1>
+    <p>رابط <code>/admin</code> مخصص لحساب إدارة الموقع فقط. سجّلت دخول بحساب مختلف.</p>
+    <button id="admin-denied-logout" class="google-btn"><span>تسجيل الخروج والمحاولة بحساب آخر</span></button>
+    <button id="admin-denied-goapp" class="small-btn" style="margin:14px auto">الذهاب للتطبيق العادي</button>
+  </div>
+</div>
+
 <!-- ===== شاشة تسجيل الدخول ===== -->
 <div id="login-screen" class="screen hidden">
   <div class="login-inner">
-    <svg viewBox="0 0 100 100" width="110" height="110">
-      <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E6BFF"/><stop offset="1" stop-color="#00CFE8"/></linearGradient></defs>
-      <rect width="100" height="100" rx="24" fill="url(#lg1)"/>
-      <path d="M36 30 v20 a14 14 0 0 0 28 0 v-20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="50" cy="79" r="5" fill="#fff"/>
-    </svg>
-    <h1>مرحباً بك في أوروك</h1>
-    <p>تواصل مع أصدقائك برسائل فورية، صور، ورسائل صوتية — ببساطة وسرعة.</p>
-    <button id="google-login-btn" class="google-btn">
-      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-      <span>تسجيل الدخول بحساب Google</span>
-    </button>
-    <p class="login-terms">بالمتابعة أنت توافق على شروط الاستخدام</p>
+    <!-- لوحة الهوية -->
+    <div class="login-brand">
+      <svg viewBox="0 0 100 100" width="110" height="110" class="uruk-logo-svg">
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA9FF"/><stop offset="1" stop-color="#1B4FD6"/></linearGradient></defs>
+        <rect width="100" height="100" rx="24" fill="url(#lg1)" class="lg-base"/>
+        <rect x="18" y="64" width="64" height="9" rx="2" fill="#fff" class="lg-tier1"/>
+        <rect x="26" y="53" width="48" height="9" rx="2" fill="#fff" class="lg-tier2"/>
+        <rect x="35" y="42" width="30" height="9" rx="2" fill="#fff" class="lg-tier3"/>
+        <rect x="43" y="33" width="14" height="8" rx="1.5" fill="#fff" class="lg-tier4"/>
+        <path d="M50 73 v-7 a5 5 0 0 1 10 0 v7 z" fill="url(#lg1)" class="lg-arch"/>
+        <circle cx="50" cy="79" r="3" fill="#fff" class="lg-dot"/>
+      </svg>
+      <h1>مرحباً بك في أوروك</h1>
+      <p>تواصل مع أصدقائك برسائل فورية، صور، ورسائل صوتية — ببساطة وسرعة.</p>
+
+      <ul class="login-brand-features">
+        <li><span class="lbf-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H8l-4 4V6a1 1 0 011-1z"/></svg></span><span>رسائل ومكالمات فورية بجودة عالية</span></li>
+        <li><span class="lbf-ico"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v9.5l4-3.5 3 2.5 4.5-5L19 15V6H5zm3 2a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg></span><span>مشاركة الصور والملفات بسهولة</span></li>
+        <li><span class="lbf-ico"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.6v5.4c0 5-3.4 8.9-8 10-4.6-1.1-8-5-8-10V5.6L12 2zm0 2.2L6 6.9v4.1c0 3.9 2.5 6.9 6 7.9 3.5-1 6-4 6-7.9V6.9l-6-2.7zm-1 10.6l-2.8-2.8 1.4-1.4 1.4 1.4 3.4-3.4 1.4 1.4-4.8 4.8z"/></svg></span><span>خصوصية وحماية تامة لبياناتك</span></li>
+      </ul>
+
+      <div class="login-brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- لوحة النموذج -->
+    <div class="login-form">
+      <!-- ==== خطوة الترحيب: اختيار الطريقة ==== -->
+      <div id="auth-welcome" class="auth-pane">
+        <button class="welcome-menu-btn" id="welcome-menu-btn" aria-label="خيارات">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </button>
+
+        <h2 class="auth-welcome-title">أهلاً بك في أوروك</h2>
+        <p class="auth-welcome-sub">اختر طريقة الدخول للمتابعة</p>
+
+        <div class="welcome-cta-stack">
+          <button class="auth-choice primary" data-go="phone">
+            <i class="btn-ico" data-icon="chat"></i><span>تسجيل الدخول برقم الهاتف</span>
+          </button>
+          <button class="auth-choice google-btn" id="google-signin-btn">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            <span>متابعة عبر Google</span>
+          </button>
+        </div>
+
+        <div class="auth-divider"><span>مستخدم جديد؟</span></div>
+        <button class="auth-choice ghost" data-go="phone-signup">
+          <i class="btn-ico" data-icon="plus"></i><span>إنشاء حساب جديد</span>
+        </button>
+        <!-- دخول الإدارة — مخفي، يظهر فقط عبر رابط /admin -->
+        <button class="auth-choice ghost hidden" id="admin-email-login-open" data-go="signin">
+          <i class="btn-ico" data-icon="shield"></i><span>دخول الإدارة</span>
+        </button>
+      </div>
+
+      <!-- ==== تسجيل الدخول ==== -->
+      <div id="auth-signin" class="auth-pane hidden">
+        <button class="auth-back" data-go="welcome"><i class="btn-ico" data-icon="forward"></i> رجوع</button>
+        <h2 class="auth-pane-title">تسجيل الدخول</h2>
+        <input id="signin-email" type="email" inputmode="email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+        <input id="signin-password" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password">
+        <button id="signin-btn" class="email-btn">دخول</button>
+        <button id="forgot-password-btn" class="link-btn">نسيت كلمة المرور؟</button>
+        <div id="signin-msg" class="email-login-msg hidden"></div>
+      </div>
+
+      <!-- ==== حساب جديد ==== -->
+      <div id="auth-signup" class="auth-pane hidden">
+        <button class="auth-back" data-go="welcome"><i class="btn-ico" data-icon="forward"></i> رجوع</button>
+        <h2 class="auth-pane-title">إنشاء حساب جديد</h2>
+        <input id="signup-email" type="email" inputmode="email" dir="ltr" placeholder="you@example.com" autocomplete="email">
+        <input id="signup-password" type="password" dir="ltr" placeholder="كلمة مرور (٦ أحرف فأكثر)" autocomplete="new-password">
+        <button id="signup-btn" class="email-btn">إنشاء الحساب</button>
+        <div id="signup-msg" class="email-login-msg hidden"></div>
+      </div>
+
+      <!-- ==== تسجيل الدخول برقم الهاتف (شاشة واحدة، رقم + كلمة سر) ==== -->
+      <div id="auth-phone" class="auth-pane hidden">
+        <button class="auth-back" data-go="welcome"><i class="btn-ico" data-icon="forward"></i> رجوع</button>
+        <h2 class="auth-pane-title">تسجيل الدخول</h2>
+
+        <div id="phone-login-form">
+          <div class="phone-input-row">
+            <select id="phone-country" dir="ltr">
+              <option value="+964" selected>🇮🇶 +964</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+965">🇰🇼 +965</option>
+              <option value="+973">🇧🇭 +973</option>
+              <option value="+974">🇶🇦 +974</option>
+              <option value="+968">🇴🇲 +968</option>
+              <option value="+962">🇯🇴 +962</option>
+              <option value="+20">🇪🇬 +20</option>
+            </select>
+            <input id="phone-number" type="tel" inputmode="tel" dir="ltr" placeholder="7XX XXX XXXX" autocomplete="tel">
+          </div>
+          <input id="phone-login-password" type="password" dir="ltr" placeholder="كلمة السر" autocomplete="current-password">
+          <button id="phone-login-btn" class="email-btn">تسجيل الدخول</button>
+          <button id="phone-forgot-btn" class="link-btn">نسيت كلمة السر؟</button>
+          <div id="phone-msg" class="email-login-msg hidden"></div>
+          <div class="auth-divider"><span>أو</span></div>
+          <button id="goto-phone-signup" class="link-btn">ليس لديك حساب؟ إنشاء حساب جديد</button>
+        </div>
+
+        <!-- خطوة استرداد كلمة السر -->
+        <div id="phone-step-recover" class="hidden">
+          <p class="phone-code-hint" id="recover-intro">أدخل رقمك وكلمة السر الجديدة، ثم اضغط "بدء" — سنتحقق تلقائياً ونرسل كود التحقق لرقمك</p>
+          <div class="phone-input-row">
+            <select id="recover-country" dir="ltr">
+              <option value="+964" selected>🇮🇶 +964</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+965">🇰🇼 +965</option>
+              <option value="+973">🇧🇭 +973</option>
+              <option value="+974">🇶🇦 +974</option>
+              <option value="+968">🇴🇲 +968</option>
+              <option value="+962">🇯🇴 +962</option>
+              <option value="+20">🇪🇬 +20</option>
+            </select>
+            <input id="recover-phone-number" type="tel" inputmode="tel" dir="ltr" placeholder="7XX XXX XXXX" autocomplete="tel">
+          </div>
+          <input id="recover-new-pass" type="password" dir="ltr" placeholder="كلمة السر الجديدة (٦ أحرف فأكثر)" autocomplete="new-password">
+          <input id="recover-new-pass-confirm" type="password" dir="ltr" placeholder="تأكيد كلمة السر الجديدة" autocomplete="new-password">
+          <button id="recover-send-btn" class="email-btn">بدء</button>
+          <div id="recover-msg" class="email-login-msg hidden"></div>
+          <button id="recover-email-btn" class="link-btn hidden">أملك بريد استرداد مرتبط؟ استخدمه بدلاً</button>
+          <button id="recover-back-btn" class="link-btn">رجوع</button>
+        </div>
+      </div>
+
+      <!-- ==== إنشاء حساب جديد برقم الهاتف ==== -->
+
+      <div id="auth-phone-signup" class="auth-pane hidden">
+        <button class="auth-back" data-go="welcome"><i class="btn-ico" data-icon="forward"></i> رجوع</button>
+        <h2 class="auth-pane-title">إنشاء حساب جديد</h2>
+
+        <div id="signup-step-form">
+          <div class="phone-input-row">
+            <select id="signup-country" dir="ltr">
+              <option value="+964" selected>🇮🇶 +964</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+965">🇰🇼 +965</option>
+              <option value="+973">🇧🇭 +973</option>
+              <option value="+974">🇶🇦 +974</option>
+              <option value="+968">🇴🇲 +968</option>
+              <option value="+962">🇯🇴 +962</option>
+              <option value="+20">🇪🇬 +20</option>
+            </select>
+            <input id="signup-phone-number" type="tel" inputmode="tel" dir="ltr" placeholder="7XX XXX XXXX" autocomplete="tel">
+          </div>
+          <input id="signup-phone-password" type="password" dir="ltr" placeholder="كلمة سر (٦ أحرف فأكثر)" autocomplete="new-password">
+          <input id="signup-phone-confirm" type="password" dir="ltr" placeholder="تأكيد كلمة السر" autocomplete="new-password">
+
+          <!-- حقل خفي (Honeypot) — البوتات تعبّيه تلقائياً، الإنسان لا يراه أبداً -->
+          <input type="text" id="hp-field" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="robot-check">
+            <input type="checkbox" id="robot-checkbox">
+            <span class="robot-check-box"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></span>
+            <span class="robot-check-label">أنا لست روبوت</span>
+          </label>
+
+          <label class="sms-toggle-row">
+            <input type="checkbox" id="sms-verify-toggle">
+            <span class="sms-toggle-text">
+              <b>توثيق فوري عبر SMS/واتساب</b>
+              <small>اختياري — يمنحك تأكيداً إضافياً بأن الرقم يخصّك فعلاً</small>
+            </span>
+          </label>
+
+          <button id="signup-phone-btn" class="email-btn">إنشاء الحساب</button>
+          <div id="signup-phone-msg" class="email-login-msg hidden"></div>
+        </div>
+
+        <!-- خطوة كود التحقق — تظهر فقط لو فعّل توثيق SMS -->
+        <div id="phone-step-code" class="hidden">
+          <p class="phone-code-hint">أدخل الكود المُرسل (واتساب أو SMS) إلى <b id="phone-code-target" dir="ltr"></b></p>
+          <input id="phone-code" type="text" class="hidden" tabindex="-1" aria-hidden="true" autocomplete="one-time-code">
+          <div class="otp-progress"><span id="otp-progress-fill"></span></div>
+          <div id="otp-boxes" class="otp-boxes" dir="ltr">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="0">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="1">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="2">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="3">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="4">
+            <input class="otp-box" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" data-otp-index="5">
+          </div>
+          <button id="phone-verify-btn" class="email-btn">تأكيد</button>
+          <button id="phone-resend-btn" class="link-btn" disabled>إعادة الإرسال (<span id="phone-resend-timer">60</span>)</button>
+          <button id="phone-change-btn" class="link-btn">رجوع للنموذج</button>
+          <div id="phone-code-msg" class="email-login-msg hidden"></div>
+        </div>
+      </div>
+
+      <p class="login-terms">بالمتابعة أنت توافق على شروط الاستخدام</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== شاشة انتظار تأكيد البريد ===== -->
+<div id="verify-email-screen" class="screen hidden">
+  <div class="login-inner">
+    <div class="hero-icon" style="--hc:#2E6BFF"><i class="hero-ico" data-icon="mail"></i></div>
+    <h1>أكّد بريدك الإلكتروني</h1>
+    <p id="verify-email-target" class="verify-target"></p>
+    <p>أرسلنا رابط تأكيد إلى بريدك. افتحه واضغط الرابط، ثم ارجع هنا واضغط "تحققت، تابع".</p>
+    <button id="verify-continue-btn" class="email-btn">تحققت، تابع</button>
+    <button id="verify-resend-btn" class="link-btn">إعادة إرسال رابط التأكيد</button>
+    <button id="verify-logout-btn" class="link-btn danger">تسجيل الخروج</button>
+    <div id="verify-msg" class="email-login-msg hidden"></div>
   </div>
 </div>
 
@@ -65,7 +1213,7 @@
     <p class="setup-hint">أدخل اسمك وأضف صورة لملفك الشخصي</p>
     <div class="avatar-edit">
       <img id="setup-avatar" src="" alt="">
-      <button id="setup-avatar-btn" class="avatar-cam" aria-label="تغيير الصورة">📷</button>
+      <button id="setup-avatar-btn" class="avatar-cam" aria-label="تغيير الصورة"><svg viewBox="0 0 24 24"><path d="M9 3L7.5 5H5a2 2 0 00-2 2v10a2 2 0 002 2h9.5a5.5 5.5 0 01-.4-2H5V7h3.6l1.5-2h3.8l1 1.3A5.5 5.5 0 0117 6V6l-.8-1H15L13.5 3H9zm1.5 6.5a4 4 0 002.6 5.2 5.5 5.5 0 011.9-2.9A4 4 0 0010.5 9.5zM18 13v2h-2v2h2v2h2v-2h2v-2h-2v-2h-2z"/></svg></button>
       <input type="file" id="setup-avatar-input" accept="image/*" hidden>
     </div>
     <div class="field"><label>الاسم</label><input id="setup-name" type="text" maxlength="30" placeholder="اسمك"></div>
@@ -73,6 +1221,24 @@
       <span class="field-hint">معرفك الفريد @username — حروف إنجليزية صغيرة وأرقام و _ (3-20)</span></div>
     <div class="field"><label>نبذة</label><input id="setup-about" type="text" maxlength="80" value="متاح"></div>
     <button id="setup-save" class="primary-btn">متابعة</button>
+  </div>
+</div>
+
+<!-- ===== بطاقة رقم الحساب الجديد ===== -->
+<div id="account-created-overlay" class="ac-overlay hidden">
+  <div class="ac-card">
+    <div class="ac-check"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.4-1.4z"/></svg></div>
+    <h2>تم إنشاء حسابك!</h2>
+    <p class="ac-sub">هذا رقم حسابك المميز — احفظه، يمكن للآخرين إيجادك به</p>
+    <div class="ac-number-box">
+      <span class="ac-number-label">رقم الحساب</span>
+      <div class="ac-number-row">
+        <span id="ac-number" dir="ltr">0000000</span>
+        <button id="ac-copy" class="ac-copy-btn" aria-label="نسخ"><svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 00-2 2v14h2V3h12V1zm3 4H8a2 2 0 00-2 2v14a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2zm0 16H8V7h11v14z"/></svg></button>
+      </div>
+      <span id="ac-username" class="ac-username" dir="ltr">@username</span>
+    </div>
+    <button id="ac-continue" class="primary-btn">متابعة للتطبيق</button>
   </div>
 </div>
 
@@ -88,12 +1254,12 @@
       </div>
     </div>
     <div class="search-bar hidden" id="main-search-bar">
-      <button class="icon-btn" id="main-search-close"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg></button>
+      <button class="icon-btn" id="main-search-close" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg></button>
       <input id="main-search-input" type="text" placeholder="بحث...">
     </div>
     <nav class="tabs">
       <button class="tab active" data-tab="chats">المحادثات</button>
-      <button class="tab" data-tab="channels">القنوات</button>
+      <button class="tab" data-tab="channels">القنوات والكروبات</button>
       <button class="tab" data-tab="status">الحالات</button>
       <button class="tab" data-tab="calls">المكالمات</button>
       <div class="tab-indicator"></div>
@@ -111,6 +1277,7 @@
         </div>
       </div>
       <div id="chats-empty" class="empty-state hidden">
+        <div class="empty-illust" data-icon="chat"></div>
         <p>لا توجد محادثات بعد</p>
         <span>اضغط الزر الأخضر لبدء محادثة جديدة</span>
       </div>
@@ -123,24 +1290,36 @@
         <div class="chat-info"><div class="chat-name">حالتي</div><div class="chat-last" id="my-status-sub">اضغط لإضافة حالة جديدة</div></div>
       </div>
       <p class="status-section-label">التحديثات الأخيرة</p>
+      <div class="skeleton-list" id="status-skeleton">
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w60"></div><div class="sk-l w90"></div></div></div>
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w40"></div><div class="sk-l w80"></div></div></div>
+      </div>
       <div id="status-list"></div>
-      <div id="status-empty" class="empty-state hidden"><p>لا توجد حالات حالياً</p></div>
+      <div id="status-empty" class="empty-state hidden"><div class="empty-illust" data-icon="camera"></div><p>لا توجد حالات حالياً</p></div>
     </section>
 
     <!-- تبويب القنوات -->
     <section class="tab-page" id="page-channels">
-      <div class="search-inline"><input id="channel-search-input" type="text" placeholder="اكتشف قنوات جديدة..."></div>
-      <p class="section-label">قنواتي</p>
+      <div class="search-inline"><input id="channel-search-input" type="text" placeholder="اكتشف قنوات وكروبات جديدة..."></div>
+      <p class="section-label">قنواتي وكروباتي</p>
+      <div class="skeleton-list" id="my-channels-skeleton">
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w70"></div><div class="sk-l w60"></div></div></div>
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w60"></div><div class="sk-l w90"></div></div></div>
+      </div>
       <div id="my-channels-list"></div>
-      <div id="my-channels-empty" class="empty-state hidden"><p>ماكو قنوات بعد</p><span>اضغط الزر الذهبي لإنشاء قناتك</span></div>
+      <div id="my-channels-empty" class="empty-state hidden"><div class="empty-illust" data-icon="channel"></div><p>ماكو قنوات ولا كروبات بعد</p><span>اضغط زر ﹢ لإنشاء قناة أو كروب</span></div>
       <p class="section-label" id="discover-label">اكتشف</p>
       <div id="discover-channels-list"></div>
     </section>
 
     <!-- تبويب المكالمات -->
     <section class="tab-page" id="page-calls">
+      <div class="skeleton-list" id="calls-skeleton">
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w60"></div><div class="sk-l w40"></div></div></div>
+        <div class="sk-row"><div class="sk-av"></div><div class="sk-lines"><div class="sk-l w80"></div><div class="sk-l w40"></div></div></div>
+      </div>
       <div id="calls-list"></div>
-      <div id="calls-empty" class="empty-state hidden"><p>لا توجد مكالمات</p><span>افتح محادثة واضغط أيقونة السماعة 📞</span></div>
+      <div id="calls-empty" class="empty-state hidden"><div class="empty-illust" data-icon="call"></div><p>لا توجد مكالمات</p><span>افتح محادثة واضغط أيقونة السماعة 📞</span></div>
     </section>
   </div>
 
@@ -149,7 +1328,9 @@
   <!-- القائمة المنسدلة -->
   <div id="main-dropdown" class="dropdown hidden">
     <button data-act="profile">الملف الشخصي</button>
+    <button data-act="saved">📌 الرسائل المحفوظة</button>
     <button data-act="settings">الإعدادات</button>
+    <button data-act="admin" id="admin-menu-row" class="hidden"><i class="btn-ico" data-icon="shield"></i>لوحة الإدارة</button>
     <button data-act="logout">تسجيل الخروج</button>
   </div>
 </div>
@@ -157,31 +1338,42 @@
 <!-- ===== شاشة محادثة جديدة ===== -->
 <div id="newchat-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <div><h2>محادثة جديدة</h2><small id="users-count"></small></div>
   </header>
-  <div class="search-inline"><input id="user-search-input" type="text" placeholder="ابحث عن مستخدم بالاسم..."></div>
+  <div class="search-inline"><input id="user-search-input" type="text" placeholder="ابحث بالاسم أو @المعرف..."></div>
   <div id="users-list" class="chat-list"></div>
 </div>
 
 <!-- ===== شاشة المحادثة ===== -->
 <div id="chat-screen" class="screen slide hidden">
   <header class="green-header chat-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <img id="chat-peer-avatar" class="header-avatar" src="" alt="">
-    <div class="chat-header-info">
+    <div class="chat-header-info" id="chat-peer-info-btn">
       <div id="chat-peer-name" class="chat-header-name"></div>
       <div id="chat-peer-status" class="chat-header-status"></div>
     </div>
     <button class="icon-btn" id="video-call-btn" aria-label="مكالمة فيديو"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg></button>
     <button class="icon-btn" id="voice-call-btn" aria-label="مكالمة صوتية"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg></button>
-    <button class="icon-btn" id="chat-menu-btn"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
+    <button class="icon-btn" id="chat-menu-btn" aria-label="خيارات المحادثة"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
   </header>
 
   <div id="chat-dropdown" class="dropdown hidden">
+    <button data-act="search">🔍 بحث بالمحادثة</button>
     <button data-act="mute">كتم المحادثة</button>
     <button data-act="block">حظر المستخدم</button>
+    <button data-act="nosave">منع حفظ الوسائط</button>
     <button data-act="clear">مسح المحادثة لدي</button>
+  </div>
+
+  <!-- شريط البحث داخل المحادثة -->
+  <div id="chat-search-bar" class="chat-search-bar hidden">
+    <input id="chat-search-input" type="text" placeholder="ابحث بهذي المحادثة...">
+    <span id="chat-search-count" class="chat-search-count"></span>
+    <button id="chat-search-prev" class="icon-btn" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M12 8l-6 6 1.4 1.4L12 10.8l4.6 4.6L18 14z"/></svg></button>
+    <button id="chat-search-next" class="icon-btn" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M12 16l6-6-1.4-1.4L12 13.2l-4.6-4.6L6 10z"/></svg></button>
+    <button id="chat-search-close" class="icon-btn" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
   </div>
 
   <div id="messages-wrap" class="messages-wrap">
@@ -193,23 +1385,27 @@
   <!-- شريط الرد -->
   <div id="reply-bar" class="reply-bar hidden">
     <div class="reply-content"><div class="reply-name" id="reply-name"></div><div class="reply-text" id="reply-text"></div></div>
-    <button class="icon-btn" id="reply-cancel">✕</button>
+    <button class="icon-btn" id="reply-cancel" aria-label="إلغاء الرد"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+  </div>
+
+  <!-- شريط بديل لصندوق الكتابة — يظهر بس للحساب المحذوف -->
+  <div id="composer-deleted-notice" class="composer-deleted-notice hidden">
+    🚫 هذا الحساب محذوف — ما تقدر ترسل رسائل جديدة
   </div>
 
   <!-- شريط الكتابة -->
-  <footer class="composer">
+  <footer class="composer" id="composer">
     <div class="composer-field">
       <button class="icon-btn" id="emoji-btn" aria-label="إيموجي"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-3.5 7a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zm7 0a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM12 18c-2.3 0-4.3-1.5-5.1-3.5h10.2c-.8 2-2.8 3.5-5.1 3.5z"/></svg></button>
       <input id="msg-input" type="text" placeholder="رسالة" autocomplete="off">
-      <button class="icon-btn" id="attach-btn" aria-label="مرفق"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M16.5 6v11.5a4 4 0 01-8 0V5a2.5 2.5 0 015 0v10.5a1 1 0 01-2 0V6H10v9.5a2.5 2.5 0 005 0V5a4 4 0 00-8 0v12.5a5.5 5.5 0 0011 0V6h-1.5z"/></svg></button>
-      <button class="icon-btn" id="cam-btn" aria-label="كاميرا"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8-3h-2.6l-1.7-2H8.3L6.6 5H4a2 2 0 00-2 2v11a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2z"/></svg></button>
+      <button class="icon-btn" id="attach-btn" aria-label="إرفاق"><svg viewBox="0 0 24 24" style="transform:rotate(45deg)"><path d="M16.5 6v11.5a4 4 0 01-8 0V5a2.5 2.5 0 015 0v10.5a1 1 0 01-2 0V6H10v9.5a2.5 2.5 0 005 0V5a4 4 0 00-8 0v12.5a5.5 5.5 0 0011 0V6h-1.5z"/></svg></button>
     </div>
     <button id="send-btn" class="send-fab" aria-label="إرسال">
       <svg id="mic-icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V6a3 3 0 10-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>
       <svg id="send-icon" class="hidden" viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
     </button>
-    <input type="file" id="image-input" accept="image/*" hidden>
-    <input type="file" id="file-input" hidden>
+    <!-- مُدخل واحد يفتح الصور والملفات معاً، ملف واحد فقط (بدون multiple) -->
+    <input type="file" id="attach-input" hidden>
   </footer>
 
   <!-- شريط التسجيل الصوتي -->
@@ -224,168 +1420,798 @@
   <div id="emoji-panel" class="emoji-panel hidden"></div>
 
   <!-- قائمة المرفقات -->
-  <div id="attach-sheet" class="sheet hidden">
-    <button data-attach="image">🖼️ صورة</button>
-    <button data-attach="file">📄 ملف</button>
-  </div>
 </div>
 
 <!-- ===== معاينة الصورة قبل الإرسال ===== -->
 <div id="img-preview" class="overlay hidden">
-  <header class="overlay-header"><button class="icon-btn" id="img-preview-close">✕</button></header>
+  <header class="overlay-header"><button class="icon-btn" id="img-preview-close" aria-label="إغلاق المعاينة"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button><span class="img-preview-count" id="img-preview-count"></span></header>
   <img id="img-preview-el" src="" alt="">
+  <video id="img-preview-video" class="hidden" controls playsinline></video>
+  <div class="img-strip" id="img-strip"></div>
   <div class="overlay-composer">
     <input id="img-caption" type="text" placeholder="إضافة وصف...">
     <button id="img-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
   </div>
 </div>
 
+<!-- ===== معاينة الملفات قبل الإرسال (متعددة) ===== -->
+<div id="file-preview" class="overlay hidden">
+  <header class="overlay-header"><button class="icon-btn" id="file-preview-close" aria-label="إغلاق المعاينة"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button><span class="img-preview-count" id="file-preview-count"></span></header>
+  <div id="file-preview-list" class="file-preview-list"></div>
+  <div class="overlay-composer">
+    <span class="file-preview-hint">أي نوع ملف مدعوم — PDF، ZIP، Word، صوت...</span>
+    <button id="file-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </div>
+</div>
+
 <!-- ===== عارض الصور ===== -->
 <div id="media-viewer" class="overlay hidden">
-  <header class="overlay-header"><button class="icon-btn" id="media-viewer-close">✕</button></header>
+  <header class="overlay-header">
+    <button class="icon-btn" id="media-viewer-close" aria-label="إغلاق العارض"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <button class="icon-btn" id="media-viewer-save" aria-label="حفظ بالجهاز"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-16l-5 5h3v6h4v-6h3l-5-5z"/></svg></button>
+  </header>
   <img id="media-viewer-img" src="" alt="">
+  <video id="media-viewer-video" class="hidden" controls autoplay playsinline></video>
 </div>
 
 <!-- ===== قائمة خيارات الرسالة ===== -->
 <div id="msg-sheet" class="sheet hidden">
-  <button data-msg-act="reply">↩️ رد</button>
-  <button data-msg-act="copy">📋 نسخ</button>
-  <button data-msg-act="forward">↪️ إعادة توجيه</button>
-  <button data-msg-act="delete-me">🗑️ حذف لديّ</button>
-  <button data-msg-act="delete-all" class="danger hidden">🗑️ حذف لدى الجميع</button>
+  <div id="reaction-bar" class="reaction-bar">
+    <button type="button" data-react="👍">👍</button>
+    <button type="button" data-react="❤️">❤️</button>
+    <button type="button" data-react="😂">😂</button>
+    <button type="button" data-react="😮">😮</button>
+    <button type="button" data-react="😢">😢</button>
+    <button type="button" data-react="🙏">🙏</button>
+  </div>
+  <button data-msg-act="reply"><i class="btn-ico" data-icon="reply"></i>رد</button>
+  <button data-msg-act="edit" id="msg-act-edit"><i class="btn-ico" data-icon="edit"></i>تعديل</button>
+  <button data-msg-act="copy"><i class="btn-ico" data-icon="copy"></i>نسخ</button>
+  <button data-msg-act="forward"><i class="btn-ico" data-icon="forward"></i>إعادة توجيه</button>
+  <button data-msg-act="save" id="msg-act-save"><i class="btn-ico" data-icon="doc"></i>حفظ بالجهاز</button>
+  <button data-msg-act="delete-me"><i class="btn-ico" data-icon="trash"></i>حذف لديّ</button>
+  <button data-msg-act="delete-all" class="danger hidden"><i class="btn-ico" data-icon="trash"></i>حذف لدى الجميع</button>
+</div>
+
+<!-- ===== خيارات منشور (قناة/كروب) ===== -->
+<div id="post-sheet" class="sheet hidden">
+  <div id="post-reaction-bar" class="reaction-bar">
+    <button type="button" data-react="👍">👍</button>
+    <button type="button" data-react="❤️">❤️</button>
+    <button type="button" data-react="😂">😂</button>
+    <button type="button" data-react="😮">😮</button>
+    <button type="button" data-react="😢">😢</button>
+    <button type="button" data-react="🙏">🙏</button>
+  </div>
+  <button data-post-act="delete" class="danger hidden"><i class="btn-ico" data-icon="trash"></i>حذف المنشور</button>
 </div>
 
 <!-- ===== اختيار محادثة لإعادة التوجيه ===== -->
 <div id="forward-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <h2>إعادة التوجيه إلى...</h2>
   </header>
   <div id="forward-list" class="chat-list"></div>
 </div>
 
 <!-- ===== إنشاء حالة ===== -->
+<!-- ===== إنشاء حالة — تصميم احترافي مع كاميرا وتحرير نص ===== -->
 <div id="status-compose" class="overlay status-compose hidden">
-  <header class="overlay-header"><button class="icon-btn" id="status-compose-close">✕</button><button class="icon-btn" id="status-color-btn">🎨</button><button class="icon-btn" id="status-img-btn">🖼️</button></header>
-  <textarea id="status-text" placeholder="اكتب حالة..."></textarea>
-  <img id="status-img-preview" class="hidden" src="" alt="">
-  <button id="status-send-btn" class="send-fab"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  <header class="overlay-header">
+    <button class="icon-btn" id="status-compose-close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <div class="status-size-toggle" id="status-size-toggle">
+      <button type="button" data-size="sm">صغير</button>
+      <button type="button" data-size="md" class="active">متوسط</button>
+      <button type="button" data-size="lg">كبير</button>
+    </div>
+  </header>
+
+  <div id="status-canvas" class="status-canvas">
+    <img id="status-img-preview" class="hidden" src="" alt="">
+    <div id="status-text-wrap" class="status-text-wrap">
+      <textarea id="status-text" placeholder="اكتب حالة..." rows="1"></textarea>
+      <span id="status-drag-handle" class="status-drag-handle">⠿</span>
+    </div>
+  </div>
+
+  <!-- كاميرا مباشرة -->
+  <div id="status-camera-view" class="status-camera-view hidden">
+    <video id="status-camera-video" autoplay playsinline muted></video>
+    <button id="status-camera-close" class="icon-btn status-camera-close" aria-label="إغلاق الكاميرا"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <button id="status-camera-shutter" class="status-shutter" aria-label="التقاط"></button>
+  </div>
+
+  <!-- شريط أدوات زجاجي سفلي -->
+  <div class="status-toolbar">
+    <div class="status-bg-swatches" id="status-bg-swatches"></div>
+    <div class="status-tool-row">
+      <button class="status-tool-btn" id="status-camera-btn" aria-label="كاميرا">
+        <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4z"/><path d="M9 2L7.17 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+      </button>
+      <button class="status-tool-btn" id="status-img-btn" aria-label="معرض الصور">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+      </button>
+      <button class="status-tool-btn" id="status-sticker-btn" aria-label="ملصق">
+        <svg viewBox="0 0 24 24"><path d="M9 11.75A1.25 1.25 0 107.75 10.5 1.25 1.25 0 009 11.75zM16.25 10.5a1.25 1.25 0 10-1.25 1.25 1.25 1.25 0 001.25-1.25zM12 18a5 5 0 004.5-2.83c.15-.31-.1-.67-.44-.65a15.29 15.29 0 01-8.12 0c-.34-.02-.59.34-.44.65A5 5 0 0012 18zm9-6A9 9 0 1112 3a9 9 0 019 9z"/></svg>
+      </button>
+      <button id="status-send-btn" class="status-send-fab" aria-label="نشر">
+        <svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+
   <input type="file" id="status-img-input" accept="image/*" hidden>
+</div>
+
+<!-- ===== منتقي الملصقات (إيموجي كبيرة قابلة للسحب) ===== -->
+<div id="sticker-sheet" class="sheet hidden">
+  <div id="sticker-grid" class="sticker-grid"></div>
 </div>
 
 <!-- ===== عارض الحالات ===== -->
 <div id="status-viewer" class="overlay status-viewer hidden">
   <div class="status-progress" id="status-progress"></div>
   <header class="status-viewer-header">
-    <button class="icon-btn" id="status-viewer-close">✕</button>
+    <button class="icon-btn" id="status-viewer-close" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
     <img id="status-viewer-avatar" class="header-avatar" src="" alt="">
     <div><div id="status-viewer-name" class="chat-header-name"></div><div id="status-viewer-time" class="chat-header-status"></div></div>
   </header>
   <div id="status-viewer-body" class="status-viewer-body"></div>
+  <div id="status-views-bar" class="status-views-bar hidden"></div>
+</div>
+
+<!-- ===== قائمة من شاهد حالتك ===== -->
+<div id="status-views-sheet" class="sheet hidden">
+  <div class="sheet-title" id="status-views-title">المشاهدات</div>
+  <div id="status-views-list" class="status-viewers-list"></div>
 </div>
 
 <!-- ===== الملف الشخصي ===== -->
 <div id="profile-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <h2>الملف الشخصي</h2>
   </header>
-  <div class="setup-body">
-    <div class="avatar-edit">
-      <img id="profile-avatar" src="" alt="">
-      <button id="profile-avatar-btn" class="avatar-cam">📷</button>
-      <input type="file" id="profile-avatar-input" accept="image/*" hidden>
+  <div class="settings-list">
+    <div class="pv2-cover">
+      <div class="avatar-edit pv2-avatar">
+        <img id="profile-avatar" src="" alt="">
+        <span id="profile-verified-slot" class="pv2-verified-slot"></span>
+        <button id="profile-avatar-btn" class="avatar-cam" aria-label="تغيير الصورة"><svg viewBox="0 0 24 24"><path d="M9 3L7.5 5H5a2 2 0 00-2 2v10a2 2 0 002 2h9.5a5.5 5.5 0 01-.4-2H5V7h3.6l1.5-2h3.8l1 1.3A5.5 5.5 0 0117 6V6l-.8-1H15L13.5 3H9zm1.5 6.5a4 4 0 002.6 5.2 5.5 5.5 0 011.9-2.9A4 4 0 0010.5 9.5zM18 13v2h-2v2h2v2h2v-2h2v-2h-2v-2h-2z"/></svg></button>
+        <input type="file" id="profile-avatar-input" accept="image/*" hidden>
+      </div>
+      <button type="button" id="profile-change-photo-btn" class="pv2-photo-btn">تغيير الصورة</button>
+      <p class="pv2-join-date" id="profile-join-date"></p>
     </div>
-    <div class="field"><label>الاسم</label><input id="profile-name" type="text" maxlength="30"></div>
-    <div class="field"><label>المعرف</label><input id="profile-username" type="text" maxlength="20" placeholder="username" dir="ltr" style="text-align:left">
-      <span class="field-hint">حروف إنجليزية صغيرة وأرقام و _ فقط — يظهر كـ @username ويبحث عنك الآخرون بيه</span></div>
-    <div class="field"><label>النبذة</label><input id="profile-about" type="text" maxlength="80"></div>
-    <button id="profile-save" class="primary-btn">حفظ</button>
+
+    <div class="pv2-stats">
+      <div class="setting-row">
+        <span class="setting-icon ic-blue" data-icon="chat"></span>
+        <div><div class="setting-title">المحادثات</div><div class="setting-sub">عدد محادثاتك الحالية</div></div>
+        <b class="pv2-num" id="stat-chats-num">0</b>
+      </div>
+      <div class="setting-row">
+        <span class="setting-icon ic-teal" data-icon="channel"></span>
+        <div><div class="setting-title">القنوات والكروبات</div><div class="setting-sub">عدد القنوات والكروبات المنضم لها</div></div>
+        <b class="pv2-num" id="stat-channels-num">0</b>
+      </div>
+    </div>
+
+    <p class="section-label">المعلومات الأساسية</p>
+    <div>
+      <div class="setting-row pv2-edit-row" data-edit-field="profile-name" role="button" tabindex="0"><span class="setting-icon ic-blue" data-icon="user"></span><div><div class="setting-title">الاسم</div><div class="setting-sub pv2-value" id="profile-name-display">—</div></div><span class="pv2-pencil" aria-label="تعديل الاسم"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span><input id="profile-name" type="hidden"><span class="hidden" id="profile-name-counter"></span></div>
+      <div class="setting-row pv2-edit-row" data-edit-field="profile-username" role="button" tabindex="0"><span class="setting-icon ic-purple" data-icon="link"></span><div><div class="setting-title">المعرف</div><div class="setting-sub pv2-value" id="profile-username-display">—</div></div><span class="pv2-pencil" aria-label="تعديل المعرف"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span><input id="profile-username" type="hidden"><span class="hidden" id="profile-username-counter"></span></div>
+      <div class="setting-row pv2-edit-row" data-edit-field="profile-about" role="button" tabindex="0"><span class="setting-icon ic-orange" data-icon="doc"></span><div><div class="setting-title">النبذة</div><div class="setting-sub pv2-value" id="profile-about-display">—</div></div><span class="pv2-pencil" aria-label="تعديل النبذة"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span><input id="profile-about" type="hidden"><span class="hidden" id="profile-about-counter"></span></div>
+      <div class="setting-row">
+        <span class="setting-icon ic-teal" data-icon="call"></span>
+        <div><div class="setting-title">رقم الهاتف</div><div class="setting-sub" id="profile-phone-display" dir="ltr" style="text-align:left">—</div></div>
+      </div>
+    </div>
+    <span class="field-hint card-hint">المعرف @username حروف إنجليزية صغيرة وأرقام و _ فقط — يبحث بيه الآخرون عنك بدل الرقم، ويظهر بالقنوات والكروبات كذلك.</span>
+
+    <p class="section-label">الخصوصية</p>
+    <div>
+      <div class="setting-row">
+        <span class="setting-icon ic-blue" data-icon="call"></span>
+        <div><div class="setting-title">إظهار رقم هاتفي</div><div class="setting-sub">للآخرين بدل الرقم يظهر معرّفك فقط</div></div>
+        <label class="toggle"><input type="checkbox" id="profile-priv-phone"><span class="knob"></span></label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-icon ic-teal" data-icon="eye"></span>
+        <div><div class="setting-title">إظهار آخر ظهور</div><div class="setting-sub">وقت آخر دخول لك بالتطبيق</div></div>
+        <label class="toggle"><input type="checkbox" id="profile-priv-lastseen"><span class="knob"></span></label>
+      </div>
+      <div class="setting-row">
+        <span class="setting-icon ic-purple" data-icon="checks"></span>
+        <div><div class="setting-title">علامات القراءة</div><div class="setting-sub">عند الإيقاف لن تظهر ✓✓ الملوّنة للطرف الآخر</div></div>
+        <label class="toggle"><input type="checkbox" id="profile-priv-receipts"><span class="knob"></span></label>
+      </div>
+    </div>
+
+    <div>
+      <div class="setting-row" id="profile-goto-appearance" role="button" tabindex="0">
+        <span class="setting-icon ic-orange" data-icon="star"></span>
+        <div><div class="setting-title">المظهر ولون التطبيق</div><div class="setting-sub">الوضع الداكن، حجم الخط، لون الأزرار</div></div>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="fill:var(--text-2)"><path d="M8.5 5L7 6.5 12.5 12 7 17.5 8.5 19l7-7z"/></svg>
+      </div>
+      <div class="setting-row" id="profile-copy-username" role="button" tabindex="0">
+        <span class="setting-icon ic-teal" data-icon="copy"></span>
+        <div><div class="setting-title">نسخ المعرف</div><div class="setting-sub">شارك معرّفك مع أصدقائك</div></div>
+      </div>
+    </div>
+
+    <button id="profile-save" class="primary-btn">حفظ التغييرات</button>
   </div>
+</div>
+
+<!-- ===== الجلسات (الأجهزة المرتبطة) ===== -->
+<div id="sessions-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الأجهزة والجلسات</h2>
+  </header>
+  <div class="settings-list">
+    <div class="sessions-intro">
+      <span class="setting-icon ic-blue" data-icon="shield"></span>
+      <p>هذه الأجهزة المسجّلة بحسابك حالياً. يمكنك إنهاء أي جلسة لا تعرفها.</p>
+    </div>
+    <p class="section-label">الجلسات النشطة</p>
+    <div id="sessions-list"></div>
+    <button id="end-all-sessions" class="danger-text-btn">إنهاء جميع الجلسات الأخرى</button>
+  </div>
+</div>
+
+<!-- ===== الحساب والأمان (كلمة مرور + تحقق + هاتف) ===== -->
+<div id="account-security-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الحساب والأمان</h2>
+  </header>
+  <div class="settings-list">
+    <p class="section-label"><span class="section-dot ic-blue" data-icon="user"></span>وسائل الاسترداد</p>
+    <div class="setting-row" id="go-email-screen" role="button" tabindex="0">
+      <span class="setting-icon ic-blue" data-icon="mail"></span>
+      <div><div class="setting-title">البريد الإلكتروني</div><div class="setting-sub" id="email-row-sub">—</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="go-phone-screen" role="button" tabindex="0">
+      <span class="setting-icon ic-teal" data-icon="call"></span>
+      <div><div class="setting-title">رقم الهاتف</div><div class="setting-sub" id="phone-row-sub">—</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <p class="sec-note" id="recovery-warning"></p>
+
+    <p class="section-label"><span class="section-dot ic-purple" data-icon="shield"></span>الحماية</p>
+    <div class="setting-row" id="go-password-screen" role="button" tabindex="0">
+      <span class="setting-icon ic-purple" data-icon="lock"></span>
+      <div><div class="setting-title">كلمة المرور</div><div class="setting-sub" id="password-row-sub">تغيير كلمة مرور حسابك</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="twofa-row">
+      <span class="setting-icon ic-purple" data-icon="shield"></span>
+      <div><div class="setting-title">التحقق بخطوتين</div><div class="setting-sub" id="twofa-row-sub">طبقة حماية إضافية عند الدخول</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="pin-change-row">
+      <span class="setting-icon ic-orange" data-icon="lock"></span>
+      <div><div class="setting-title">قفل التطبيق (كلمة التحقق)</div><div class="setting-sub">منفصلة عن كلمة المرور، تحمي هذه الصفحة</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="trusted-devices-row">
+      <span class="setting-icon ic-teal" data-icon="globe"></span>
+      <div><div class="setting-title">الأجهزة الموثوقة</div><div class="setting-sub">أجهزة لا تطلب كلمة التحقق</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="security-log-row">
+      <span class="setting-icon ic-blue" data-icon="clock"></span>
+      <div><div class="setting-title">سجل الأمان</div><div class="setting-sub">آخر الأحداث الأمنية بحسابك</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row danger-row" id="pin-remove-row">
+      <span class="setting-icon ic-red" data-icon="trash"></span>
+      <div><div class="setting-title">حذف كلمة التحقق</div><div class="setting-sub">إلغاء قفل التطبيق نهائياً</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== شاشة كلمة المرور ===== -->
+<div id="password-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>كلمة المرور</h2>
+  </header>
+  <div class="settings-list">
+    <div class="sec-field-group" id="sec-password-group">
+      <input id="sec-current-pass" type="password" dir="ltr" placeholder="كلمة المرور الحالية" autocomplete="current-password">
+      <input id="sec-new-pass" type="password" dir="ltr" placeholder="كلمة المرور الجديدة (٦ أحرف فأكثر)" autocomplete="new-password">
+      <input id="sec-confirm-pass" type="password" dir="ltr" placeholder="تأكيد كلمة المرور الجديدة" autocomplete="new-password">
+      <button id="sec-change-pass-btn" class="email-btn">تغيير كلمة المرور</button>
+      <div id="sec-pass-msg" class="email-login-msg hidden"></div>
+    </div>
+    <p class="sec-note" id="sec-password-note"></p>
+  </div>
+</div>
+
+<!-- ===== شاشة البريد الإلكتروني ===== -->
+<div id="email-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>البريد الإلكتروني</h2>
+  </header>
+  <div class="settings-list">
+    <div class="setting-row">
+      <span class="setting-icon ic-blue" data-icon="mail"></span>
+      <div><div class="setting-title" id="em-current">—</div><div class="setting-sub" id="em-status">—</div></div>
+      <span class="sec-badge" id="em-badge"></span>
+    </div>
+    <div class="setting-row hidden" id="em-resend-row" role="button" tabindex="0">
+      <span class="setting-icon ic-orange" data-icon="mail"></span>
+      <div><div class="setting-title">إعادة إرسال رابط التحقق</div><div class="setting-sub">افتح الرسالة بصندوق وارد بريدك</div></div>
+      <span class="chevron">‹</span>
+    </div>
+
+    <p class="section-label" id="em-form-label"><span class="section-dot ic-blue" data-icon="edit"></span>تغيير البريد</p>
+    <div class="sec-field-group" id="em-form">
+      <input id="em-new" type="email" dir="ltr" placeholder="البريد الإلكتروني الجديد" autocomplete="email">
+      <input id="em-pass" type="password" dir="ltr" placeholder="كلمة المرور الحالية (للتأكيد)" autocomplete="current-password">
+      <button id="em-save-btn" class="email-btn">حفظ البريد</button>
+      <div id="em-msg" class="email-login-msg hidden"></div>
+    </div>
+    <p class="sec-note">راح نرسل رسالة تأكيد للبريد الجديد — لازم تفتحها وتأكّد قبل ما يصير فعّالاً.</p>
+
+    <div class="setting-row danger-row" id="em-delete-row" role="button" tabindex="0">
+      <span class="setting-icon ic-red" data-icon="trash"></span>
+      <div><div class="setting-title">حذف البريد من الحساب</div><div class="setting-sub" id="em-delete-sub">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== شاشة رقم الهاتف ===== -->
+<div id="phone-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>رقم الهاتف</h2>
+  </header>
+  <div class="settings-list">
+    <p class="section-label"><span class="section-dot ic-teal" data-icon="call"></span>الرقم الأساسي</p>
+    <div class="setting-row">
+      <span class="setting-icon ic-teal" data-icon="call"></span>
+      <div><div class="setting-title" id="ph-primary">—</div><div class="setting-sub" id="ph-primary-status">—</div></div>
+      <span class="sec-badge" id="ph-primary-badge"></span>
+    </div>
+
+    <p class="section-label"><span class="section-dot ic-purple" data-icon="plus"></span>الرقم الاحتياطي</p>
+    <div class="setting-row">
+      <span class="setting-icon ic-purple" data-icon="call"></span>
+      <div><div class="setting-title" id="ph-backup">—</div><div class="setting-sub" id="ph-backup-status">رقم إضافي لاستعادة حسابك</div></div>
+      <span class="sec-badge" id="ph-backup-badge"></span>
+    </div>
+    <div class="setting-row danger-row hidden" id="ph-backup-delete-row" role="button" tabindex="0">
+      <span class="setting-icon ic-red" data-icon="trash"></span>
+      <div><div class="setting-title">حذف الرقم الاحتياطي</div><div class="setting-sub" id="ph-backup-delete-sub">—</div></div>
+    </div>
+
+    <p class="section-label" id="ph-form-label"><span class="section-dot ic-teal" data-icon="edit"></span>إضافة / تغيير رقم</p>
+    <div class="sec-field-group">
+      <div class="ph-target-row">
+        <button type="button" class="ph-target-btn active" data-ph-target="primary">الأساسي</button>
+        <button type="button" class="ph-target-btn" data-ph-target="backup">الاحتياطي</button>
+      </div>
+      <div class="phone-input-row">
+        <select id="ph-country" dir="ltr">
+              <option value="+964" selected>🇮🇶 +964</option>
+              <option value="+966">🇸🇦 +966</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+965">🇰🇼 +965</option>
+              <option value="+973">🇧🇭 +973</option>
+              <option value="+974">🇶🇦 +974</option>
+              <option value="+968">🇴🇲 +968</option>
+              <option value="+962">🇯🇴 +962</option>
+              <option value="+20">🇪🇬 +20</option>
+            </select>
+        <input id="ph-number" type="tel" dir="ltr" placeholder="رقم الهاتف" autocomplete="tel">
+      </div>
+      <button id="ph-send-otp-btn" class="email-btn">إرسال رمز التحقق</button>
+      <div id="ph-otp-wrap" class="hidden">
+        <input id="ph-otp" type="text" dir="ltr" inputmode="numeric" maxlength="6" placeholder="رمز التحقق (٦ أرقام)">
+        <button id="ph-verify-btn" class="email-btn">تأكيد الرقم</button>
+      </div>
+      <div id="ph-msg" class="email-login-msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<div id="twofa-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>التحقق بخطوتين</h2>
+  </header>
+  <div class="twofa-body">
+    <div class="hero-icon" style="--hc:#26C6A6"><i class="hero-ico" data-icon="shield"></i></div>
+    <h3 class="twofa-title" id="twofa-status-title">التحقق بخطوتين غير مفعّل</h3>
+    <p class="twofa-desc" id="twofa-desc">حماية حقيقية عبر تطبيق مصادقة (Google Authenticator أو مشابه) — رمز متجدد كل ٣٠ ثانية، مطلوب مع كلمة المرور عند كل تسجيل دخول.</p>
+
+    <div class="settings-list hidden" id="twofa-off-view">
+      <button type="button" id="twofa-enable-btn" class="primary-btn">تفعيل التحقق بخطوتين</button>
+    </div>
+
+    <div class="settings-list hidden" id="twofa-on-view">
+      <div class="setting-row">
+        <span class="setting-icon ic-teal" data-icon="checks"></span>
+        <div><div class="setting-title">مفعّل ✓</div><div class="setting-sub">حسابك محمي بتطبيق مصادقة</div></div>
+      </div>
+      <div class="setting-row" id="twofa-view-codes-row" role="button" tabindex="0">
+        <span class="setting-icon ic-orange" data-icon="doc"></span>
+        <div><div class="setting-title">رموز الاسترداد</div><div class="setting-sub" id="twofa-codes-remaining">—</div></div>
+        <span class="chevron">‹</span>
+      </div>
+      <div class="setting-row danger-row" id="twofa-disable-row" role="button" tabindex="0">
+        <span class="setting-icon ic-red" data-icon="trash"></span>
+        <div><div class="setting-title">تعطيل التحقق بخطوتين</div><div class="setting-sub">يحتاج رمز تأكيد حالي</div></div>
+      </div>
+    </div>
+    <p class="twofa-note" id="twofa-note"></p>
+  </div>
+</div>
+
+<!-- ===== إعداد TOTP: مسح QR + تأكيد الرمز ===== -->
+<div id="totp-setup-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إعداد التحقق بخطوتين</h2>
+  </header>
+  <div class="twofa-body">
+    <button type="button" id="totp-help-btn" class="totp-help-toggle">
+      <span>ما عندك تطبيق مصادقة؟ اضغط هنا</span>
+      <svg viewBox="0 0 24 24" class="totp-help-chevron"><path d="M7 10l5 5 5-5z"/></svg>
+    </button>
+    <div class="totp-help-panel hidden" id="totp-help-panel">
+      <p class="twofa-desc" style="margin-top:0">حمّل أي وحد من هذي التطبيقات (مجانية) — كلها تشتغل بنفس الطريقة:</p>
+      <a class="totp-store-row" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank" rel="noopener">
+        <span class="setting-icon ic-blue" data-icon="check"></span>
+        <div><div class="setting-title">Google Authenticator</div><div class="setting-sub">أندرويد — Google Play</div></div>
+      </a>
+      <a class="totp-store-row" href="https://apps.apple.com/us/app/google-authenticator/id388497605" target="_blank" rel="noopener">
+        <span class="setting-icon ic-blue" data-icon="check"></span>
+        <div><div class="setting-title">Google Authenticator</div><div class="setting-sub">آيفون — App Store</div></div>
+      </a>
+      <a class="totp-store-row" href="https://play.google.com/store/apps/details?id=com.azure.authenticator" target="_blank" rel="noopener">
+        <span class="setting-icon ic-purple" data-icon="check"></span>
+        <div><div class="setting-title">Microsoft Authenticator</div><div class="setting-sub">أندرويد — Google Play</div></div>
+      </a>
+      <a class="totp-store-row" href="https://apps.apple.com/us/app/microsoft-authenticator/id983156458" target="_blank" rel="noopener">
+        <span class="setting-icon ic-purple" data-icon="check"></span>
+        <div><div class="setting-title">Microsoft Authenticator</div><div class="setting-sub">آيفون — App Store</div></div>
+      </a>
+      <ol class="totp-steps-list">
+        <li>افتح المتجر (Google Play أو App Store) بجهازك</li>
+        <li>اضغط أي رابط فوق — ينقلك مباشرة لصفحة التطبيق</li>
+        <li>اضغط "تثبيت" وانتظر التحميل</li>
+        <li>افتح التطبيق بعد التثبيت، واضغط زر "+" أو "مسح رمز" بداخله</li>
+        <li>ارجع لهذي الصفحة وامسح الرمز بالأسفل</li>
+      </ol>
+    </div>
+
+    <p class="twofa-desc">١. افتح تطبيق مصادقة (Google Authenticator، Microsoft Authenticator، أو أي تطبيق TOTP) وامسح الرمز:</p>
+    <div class="totp-qr-wrap"><div id="totp-qr"></div></div>
+    <p class="totp-manual-hint">ما تكدر تمسح الرمز؟ أدخل هذا المفتاح يدوياً بالتطبيق:</p>
+    <div class="totp-secret-box" id="totp-secret-display" dir="ltr"></div>
+
+    <p class="twofa-desc">٢. اكتب الرمز المكوّن من ٦ أرقام اللي يطلع بالتطبيق:</p>
+    <div class="sec-field-group">
+      <input id="totp-confirm-code" type="text" inputmode="numeric" dir="ltr" maxlength="6" placeholder="000000" class="otp-input" style="letter-spacing:8px;font-size:22px">
+      <button id="totp-confirm-btn" class="email-btn">تأكيد وتفعيل</button>
+      <div id="totp-setup-msg" class="email-login-msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== عرض رموز الاسترداد (تظهر مرة وحدة بعد التفعيل، أو للمراجعة لاحقاً) ===== -->
+<div id="recovery-codes-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>رموز الاسترداد</h2>
+  </header>
+  <div class="twofa-body">
+    <div class="hero-icon" style="--hc:#FF9F43"><i class="hero-ico" data-icon="doc"></i></div>
+    <p class="twofa-desc" id="recovery-codes-desc">احفظ هذي الرموز بمكان آمن — كل رمز يُستخدم مرة وحدة فقط لو فقدت وصولك لتطبيق المصادقة.</p>
+    <div class="recovery-codes-grid" id="recovery-codes-grid"></div>
+    <button type="button" id="recovery-codes-copy-btn" class="email-btn">نسخ كل الرموز</button>
+    <button type="button" id="recovery-codes-done-btn" class="primary-btn">حفظتها ✓ متابعة</button>
+  </div>
+</div>
+
+<!-- ===== التحقق بخطوتين أثناء تسجيل الدخول ===== -->
+<div id="totp-login-screen" class="screen slide hidden">
+  <div class="twofa-body" style="padding-top:60px">
+    <div class="hero-icon" style="--hc:#26C6A6"><i class="hero-ico" data-icon="shield"></i></div>
+    <h3 class="twofa-title">التحقق بخطوتين</h3>
+    <p class="twofa-desc">اكتب الرمز من تطبيق المصادقة، أو أحد رموز الاسترداد لو فقدت وصولك للتطبيق.</p>
+    <div class="sec-field-group">
+      <input id="totp-login-code" type="text" inputmode="text" dir="ltr" maxlength="11" placeholder="000000" class="otp-input" style="letter-spacing:6px;font-size:20px">
+      <button id="totp-login-btn" class="primary-btn">تأكيد</button>
+      <div id="totp-login-msg" class="email-login-msg hidden"></div>
+    </div>
+    <button type="button" id="totp-login-support-btn" class="link-btn">فقدت وصولي لتطبيق المصادقة؟ تواصل مع الدعم</button>
+    <button type="button" id="totp-login-logout-btn" class="link-btn danger">تسجيل خروج</button>
+  </div>
+</div>
+
+
+<!-- ===== إنشاء / تغيير كلمة التحقق ===== -->
+<div id="pin-create-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2 id="pin-create-title">إنشاء كلمة تحقق</h2>
+  </header>
+  <div class="twofa-body">
+    <div class="hero-icon" style="--hc:#2E6BFF"><i class="hero-ico" data-icon="lock"></i></div>
+    <p class="twofa-desc" id="pin-create-desc">لحماية حسابك، يجب إنشاء كلمة تحقق أولاً — منفصلة عن كلمة المرور.</p>
+    <div class="sec-field-group">
+      <input id="pin-create-new" type="password" inputmode="numeric" dir="ltr" maxlength="6" placeholder="كلمة تحقق جديدة (٤-٦ أرقام)" class="otp-input" style="letter-spacing:8px;font-size:20px">
+      <input id="pin-create-confirm" type="password" inputmode="numeric" dir="ltr" maxlength="6" placeholder="تأكيد كلمة التحقق" class="otp-input" style="letter-spacing:8px;font-size:20px">
+      <button id="pin-create-save" class="email-btn">حفظ</button>
+      <div id="pin-create-msg" class="email-login-msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== التحقق من كلمة التحقق ===== -->
+<div id="pin-verify-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>تحقق للمتابعة</h2>
+  </header>
+  <div class="twofa-body">
+    <div class="hero-icon" style="--hc:#8E7CF2"><i class="hero-ico" data-icon="lock"></i></div>
+    <p class="twofa-desc">أدخل كلمة التحقق للدخول لصفحة الحساب والأمان.</p>
+    <div class="sec-field-group">
+      <input id="pin-verify-input" type="password" inputmode="numeric" dir="ltr" maxlength="6" placeholder="كلمة التحقق" class="otp-input" style="letter-spacing:8px;font-size:20px" autocomplete="off">
+      <button id="pin-verify-btn" class="email-btn">تحقق</button>
+      <div id="pin-verify-msg" class="email-login-msg hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== سجل الأمان ===== -->
+<div id="security-log-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>سجل الأمان</h2>
+  </header>
+  <div class="settings-list" id="security-log-list"></div>
+</div>
+
+<!-- ===== الأجهزة الموثوقة ===== -->
+<div id="trusted-devices-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الأجهزة الموثوقة</h2>
+  </header>
+  <div class="settings-list" id="trusted-devices-list"></div>
+</div>
+
+<!-- ===== نافذة: الوثوق بهذا الجهاز ===== -->
+<div id="trust-device-sheet" class="sheet hidden">
+  <div class="sheet-title">الوثوق بهذا الجهاز؟</div>
+  <p class="link-device-hint" style="padding:0 20px 12px">لن يُطلب منك كلمة التحقق على هذا الجهاز خلال المدة المختارة.</p>
+  <button id="trust-30" class="setting-row"><div><div class="setting-title">٣٠ يوماً</div></div></button>
+  <button id="trust-90" class="setting-row"><div><div class="setting-title">٩٠ يوماً</div></div></button>
+  <button id="trust-forever" class="setting-row"><div><div class="setting-title">دائماً</div></div></button>
+  <button id="trust-skip" class="danger-text-btn">لا تتذكر — اطلب كل مرة</button>
 </div>
 
 <!-- ===== الإعدادات ===== -->
 <div id="settings-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <h2>الإعدادات</h2>
   </header>
   <div class="settings-list">
-    <div class="setting-row">
-      <div><div class="setting-title">الوضع الداكن</div><div class="setting-sub" id="dark-mode-sub">تلقائي حسب النظام</div></div>
-      <select id="dark-mode-select"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option></select>
+
+    <!-- بطاقة الملف الشخصي — تفتح شاشة التعديل -->
+    <div class="settings-profile-row" id="settings-profile-row">
+      <img id="settings-profile-avatar" class="settings-profile-avatar" src="" alt="">
+      <div class="settings-profile-info">
+        <div class="settings-profile-name" id="settings-profile-name"></div>
+        <div class="settings-profile-sub" id="settings-profile-sub"></div>
+      </div>
+      <span class="chevron">‹</span>
     </div>
-    <div class="setting-row">
-      <div><div class="setting-title">حجم الخط</div><div class="setting-sub">حجم خط الرسائل</div></div>
-      <select id="font-size-select"><option value="14">صغير</option><option value="16" selected>متوسط</option><option value="18">كبير</option></select>
+
+    <div class="setting-row hidden" id="settings-admin-row">
+      <span class="setting-icon ic-red" data-icon="shield"></span>
+      <div><div class="setting-title">لوحة الإدارة</div><div class="setting-sub">تحكم كامل بالموقع</div></div>
+      <span class="chevron">‹</span>
     </div>
-    <div class="setting-row">
-      <div><div class="setting-title">إشعارات النظام</div><div class="setting-sub">إشعارات حتى والتطبيق مغلق</div></div>
-      <button id="notif-btn" class="small-btn">تفعيل</button>
+
+    <!-- ═══ الحساب والأمان ═══ -->
+    <p class="section-label"><span class="section-dot ic-blue" data-icon="user"></span>الحساب والأمان</p>
+    <div class="setting-row" id="account-security-row">
+      <span class="setting-icon ic-blue" data-icon="lock"></span>
+      <div><div class="setting-title">كلمة المرور والتحقق</div><div class="setting-sub">تغيير كلمة المرور والتحقق بخطوتين</div></div>
+      <span class="chevron">‹</span>
     </div>
-    <div class="setting-row">
-      <div><div class="setting-title">أصوات الرسائل</div><div class="setting-sub">صوت عند الإرسال والاستلام</div></div>
-      <label class="toggle"><input type="checkbox" id="pref-sound" checked><span class="knob"></span></label>
+    <div class="setting-row" id="sessions-row">
+      <span class="setting-icon ic-blue" data-icon="globe"></span>
+      <div><div class="setting-title">الأجهزة والجلسات</div><div class="setting-sub" id="sessions-count">إدارة الأجهزة المرتبطة بحسابك</div></div>
+      <span class="chevron">‹</span>
     </div>
-    <div class="setting-row">
-      <div><div class="setting-title">الاهتزاز</div><div class="setting-sub">اهتزاز عند التنبيهات</div></div>
-      <label class="toggle"><input type="checkbox" id="pref-vibrate" checked><span class="knob"></span></label>
+    <div class="setting-row" id="verify-account-row">
+      <span class="setting-icon ic-teal" data-icon="badge"></span>
+      <div><div class="setting-title" id="verify-account-title">طلب توثيق الحساب</div><div class="setting-sub" id="verify-account-sub">احصل على شارة ✓ زرقاء</div></div>
+      <span class="chevron">‹</span>
     </div>
+
+    <!-- ═══ الخصوصية ═══ -->
+    <p class="section-label"><span class="section-dot ic-teal" data-icon="eye"></span>الخصوصية</p>
     <div class="setting-row">
-      <div><div class="setting-title">معاينة الرسائل</div><div class="setting-sub">إظهار نص الرسالة بالتنبيه</div></div>
-      <label class="toggle"><input type="checkbox" id="pref-preview" checked><span class="knob"></span></label>
-    </div>
-    <div class="setting-row">
-      <div><div class="setting-title">المستخدمون المحظورون</div><div class="setting-sub" id="blocked-count">0</div></div>
-      <button id="unblock-all-btn" class="small-btn">إلغاء حظر الكل</button>
-    </div>
-    <p class="section-label">الخصوصية</p>
-    <div class="setting-row">
+      <span class="setting-icon ic-teal" data-icon="clock"></span>
       <div><div class="setting-title">إخفاء آخر ظهور</div><div class="setting-sub">لن يرى الآخرون وقت آخر ظهورك</div></div>
       <label class="toggle"><input type="checkbox" id="priv-lastseen"><span class="knob"></span></label>
     </div>
     <div class="setting-row">
+      <span class="setting-icon ic-teal" data-icon="checks"></span>
       <div><div class="setting-title">علامات القراءة</div><div class="setting-sub">عند الإيقاف لن تظهر ✓✓ الملونة للطرف الآخر</div></div>
       <label class="toggle"><input type="checkbox" id="priv-receipts" checked><span class="knob"></span></label>
     </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-teal" data-icon="chat"></span>
+      <div><div class="setting-title">إظهار رقم هاتفي للآخرين</div><div class="setting-sub">رقمك سرّي بالكامل افتراضياً — لا يظهر لأحد إلا إذا فعّلت هذا الخيار</div></div>
+      <label class="toggle"><input type="checkbox" id="priv-showphone"><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-teal" data-icon="block"></span>
+      <div><div class="setting-title">المستخدمون المحظورون</div><div class="setting-sub" id="blocked-count">0</div></div>
+      <button id="unblock-all-btn" class="small-btn">إلغاء حظر الكل</button>
+    </div>
+
+    <!-- ═══ الإشعارات والأصوات ═══ -->
+    <p class="section-label"><span class="section-dot ic-orange" data-icon="bell"></span>الإشعارات والأصوات</p>
+    <div class="setting-row">
+      <span class="setting-icon ic-blue" data-icon="bell"></span>
+      <div><div class="setting-title">إشعارات النظام</div><div class="setting-sub">إشعارات حتى والتطبيق مغلق</div></div>
+      <button id="notif-btn" class="small-btn">تفعيل</button>
+    </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-orange" data-icon="sound"></span>
+      <div><div class="setting-title">أصوات الرسائل</div><div class="setting-sub">صوت عند الإرسال والاستلام</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-sound" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row" id="ringtone-row" role="button" tabindex="0">
+      <span class="setting-icon ic-orange" data-icon="sound"></span>
+      <div><div class="setting-title">نغمة رنين المكالمات</div><div class="setting-sub" id="ringtone-current">كلاسيك أوروك</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-orange" data-icon="vibrate"></span>
+      <div><div class="setting-title">الاهتزاز</div><div class="setting-sub">اهتزاز عند التنبيهات</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-vibrate" checked><span class="knob"></span></label>
+    </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-blue" data-icon="eye"></span>
+      <div><div class="setting-title">معاينة الرسائل</div><div class="setting-sub">إظهار نص الرسالة بالتنبيه</div></div>
+      <label class="toggle"><input type="checkbox" id="pref-preview" checked><span class="knob"></span></label>
+    </div>
+
+    <!-- ═══ المظهر ═══ -->
+    <p class="section-label"><span class="section-dot ic-purple" data-icon="moon"></span>المظهر</p>
+    <div class="setting-row">
+      <span class="setting-icon ic-purple" data-icon="moon"></span>
+      <div><div class="setting-title">الوضع الداكن</div><div class="setting-sub" id="dark-mode-sub">تلقائي حسب النظام</div></div>
+      <select id="dark-mode-select"><option value="auto">تلقائي</option><option value="light">فاتح</option><option value="dark">داكن</option><option value="amoled">أسود عميق (AMOLED)</option><option value="sepia">سيبيا دافئ (قراءة)</option></select>
+    </div>
+    <div class="setting-row">
+      <span class="setting-icon ic-purple" data-icon="font"></span>
+      <div><div class="setting-title">حجم الخط</div><div class="setting-sub">حجم خط الرسائل</div></div>
+      <select id="font-size-select"><option value="14">صغير</option><option value="16" selected>متوسط</option><option value="18">كبير</option></select>
+    </div>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;padding-bottom:2px">
+      <div style="display:flex;align-items:center;gap:14px;padding-bottom:10px">
+        <span class="setting-icon ic-blue" data-icon="star"></span>
+        <div><div class="setting-title">لون التطبيق</div><div class="setting-sub">يغيّر لون الأزرار وفقاعات رسائلك</div></div>
+      </div>
+      <div class="accent-swatches" id="accent-swatches" role="group" aria-label="اختيار لون التطبيق">
+        <button type="button" class="accent-swatch" data-accent="default" aria-label="أزرق (افتراضي)" style="background:linear-gradient(135deg,#5EA9FF,#1B4FD6)"></button>
+        <button type="button" class="accent-swatch" data-accent="cyan" aria-label="سماوي" style="background:linear-gradient(135deg,#3DD6E8,#008A99)"></button>
+        <button type="button" class="accent-swatch" data-accent="purple" aria-label="بنفسجي" style="background:linear-gradient(135deg,#A497F0,#5B4BC4)"></button>
+        <button type="button" class="accent-swatch" data-accent="coral" aria-label="مرجاني" style="background:linear-gradient(135deg,#F08A80,#C23F35)"></button>
+        <button type="button" class="accent-swatch" data-accent="green" aria-label="أخضر" style="background:linear-gradient(135deg,#54CBB0,#158069)"></button>
+        <button type="button" class="accent-swatch" data-accent="gold" aria-label="ذهبي" style="background:linear-gradient(135deg,#F0AB3F,#A8690A)"></button>
+      </div>
+    </div>
+
+    <!-- ═══ عن التطبيق ═══ -->
+    <p class="section-label"><span class="section-dot ic-teal" data-icon="doc"></span>عن التطبيق</p>
     <div class="setting-row" id="policies-row">
+      <span class="setting-icon ic-teal" data-icon="doc"></span>
       <div><div class="setting-title">الشروط وسياسة الخصوصية</div><div class="setting-sub">كيف نتعامل مع بياناتك</div></div>
-      <span>‹</span>
+      <span class="chevron">‹</span>
     </div>
-    <div class="setting-row danger-row" id="delete-account-row">
-      <div><div class="setting-title">حذف الحساب نهائياً</div><div class="setting-sub">يحذف ملفك ومعرفك ولا يمكن التراجع</div></div>
-    </div>
+
+    <!-- ═══ إجراءات الحساب ═══ -->
+    <p class="section-label"><span class="section-dot ic-red" data-icon="logout"></span>إجراءات الحساب</p>
     <div class="setting-row danger-row" id="logout-row">
+      <span class="setting-icon ic-red" data-icon="logout"></span>
       <div><div class="setting-title">تسجيل الخروج</div></div>
     </div>
-    <p class="app-version">أوروك · الإصدار 2.0.0</p>
+    <div class="setting-row danger-row" id="delete-account-row">
+      <span class="setting-icon ic-red" data-icon="trash"></span>
+      <div><div class="setting-title">حذف الحساب نهائياً</div><div class="setting-sub">يحذف ملفك ومعرفك ولا يمكن التراجع</div></div>
+    </div>
+    <p class="app-version">أوروك · الإصدار 7.13.0</p>
   </div>
 </div>
 
-<!-- ===== إنشاء قناة ===== -->
+<!-- ===== استوديو نغمات الرنين ===== -->
+<div id="ringtone-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>نغمات الرنين</h2>
+  </header>
+  <div class="settings-list rt-studio">
+    <div class="rt-hero">
+      <p class="rt-kicker">URUK STUDIO</p>
+      <h3>مكتبة مرتّبة لرنين المكالمات</h3>
+      <p>أربع وعشرون نغمة أصلية في ست مجموعات. استمع، قارن، ثم عيّن النغمة التي تُشغَّل عند المكالمة الواردة.</p>
+    </div>
+    <div class="search-inline"><input id="ringtone-search" type="search" placeholder="ابحث عن نغمة أو مزاج…" autocomplete="off"></div>
+    <div class="rt-chips" id="ringtone-chips"></div>
+    <div id="ringtone-list"></div>
+  </div>
+</div>
+
+<!-- ===== إنشاء قناة / كروب ===== -->
 <div id="channel-create-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
-    <h2>قناة جديدة</h2>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2 id="create-title">إنشاء جديد</h2>
   </header>
   <div class="setup-body">
-    <p class="setup-hint">القناة تنشر فيها أنت فقط ويتابعها الآخرون</p>
-    <div class="field"><label>اسم القناة</label><input id="channel-name" type="text" maxlength="40" placeholder="مثال: أخبار التقنية"></div>
-    <div class="field"><label>الوصف</label><input id="channel-desc" type="text" maxlength="120" placeholder="عن ماذا تتحدث قناتك؟"></div>
-    <button id="channel-create-save" class="primary-btn">إنشاء القناة</button>
+    <div class="field">
+      <label>النوع</label>
+      <div class="segmented" id="create-type-seg">
+        <button type="button" class="seg-btn active" data-type="channel"><i class="btn-ico" data-icon="channel"></i>قناة</button>
+        <button type="button" class="seg-btn" data-type="group"><i class="btn-ico" data-icon="users"></i>كروب</button>
+      </div>
+      <span class="field-hint" id="create-type-hint">القناة تنشر فيها أنت فقط ويتابعها الآخرون</span>
+    </div>
+    <div class="field">
+      <label>الخصوصية</label>
+      <div class="segmented" id="create-vis-seg">
+        <button type="button" class="seg-btn active" data-vis="public"><i class="btn-ico" data-icon="globe"></i>عام</button>
+        <button type="button" class="seg-btn" data-vis="private"><i class="btn-ico" data-icon="lock"></i>خاص</button>
+      </div>
+      <span class="field-hint" id="create-vis-hint">العام يظهر بالبحث والاكتشاف للجميع</span>
+    </div>
+    <div class="field"><label id="create-name-label">الاسم</label><input id="channel-name" type="text" maxlength="40" placeholder="مثال: أخبار التقنية"></div>
+    <div class="field">
+      <label id="create-username-label">المعرف (اختياري)</label>
+      <input id="channel-username" type="text" maxlength="24" placeholder="username" dir="ltr" style="text-align:left">
+      <span class="field-hint" id="create-username-hint">معرف فريد @username — يبحث عنه الناس ويدخلون بيه (حروف صغيرة وأرقام و _)</span>
+    </div>
+    <div class="field"><label>الوصف</label><input id="channel-desc" type="text" maxlength="120" placeholder="عن ماذا يتحدث هذا المجتمع؟"></div>
+    <div class="setting-row" id="create-approval-row" style="border:1px solid var(--divider);border-radius:14px;">
+      <span class="setting-icon ic-teal" data-icon="check"></span>
+      <div><div class="setting-title">الموافقة على الأعضاء الجدد</div><div class="setting-sub">طلب انضمام عبر الرابط يحتاج قبول أدمن</div></div>
+      <label class="toggle"><input type="checkbox" id="create-approval-toggle"><span class="knob"></span></label>
+    </div>
+    <button id="channel-create-save" class="primary-btn">إنشاء</button>
   </div>
 </div>
 
 <!-- ===== شاشة القناة ===== -->
 <div id="channel-screen" class="screen slide hidden">
   <header class="green-header chat-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <div class="channel-avatar" id="channel-view-avatar">#</div>
-    <div class="chat-header-info">
+    <div class="chat-header-info" id="channel-view-headerinfo">
       <div id="channel-view-name" class="chat-header-name"></div>
       <div id="channel-view-members" class="chat-header-status"></div>
     </div>
     <button class="follow-btn" id="channel-follow-btn">متابعة</button>
+    <button class="icon-btn" id="channel-info-btn" aria-label="معلومات"><svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2V7zm0 4h2v6h-2v-6zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></button>
   </header>
   <div class="channel-desc-box" id="channel-view-desc"></div>
   <div id="channel-posts-wrap" class="messages-wrap">
@@ -399,45 +2225,528 @@
   </footer>
 </div>
 
+<!-- ===== معلومات القناة/الكروب — الشاشة الرئيسية (هيكلة تليكرام) ===== -->
+<div id="channel-info-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2 id="cinfo-title">معلومات</h2>
+  </header>
+  <div class="cinfo-body">
+    <div class="cinfo-hero">
+      <div class="channel-avatar cinfo-avatar" id="cinfo-avatar">#</div>
+      <div class="cinfo-name" id="cinfo-name"></div>
+      <div class="cinfo-sub" id="cinfo-sub"></div>
+    </div>
+    <div class="cinfo-desc hidden" id="cinfo-desc"></div>
+
+    <!-- قائمة الإدارة — للأدمن فقط -->
+    <div id="cinfo-admin-menu" class="cinfo-section hidden">
+      <div class="setting-row" id="cinfo-admins-row">
+        <span class="setting-icon ic-blue" data-icon="user"></span>
+        <div><div class="setting-title">الأدمنية</div><div class="setting-sub" id="cinfo-admins-count">0</div></div>
+        <span class="chevron">‹</span>
+      </div>
+      <div class="setting-row" id="cinfo-permissions-row">
+        <span class="setting-icon ic-purple" data-icon="lock"></span>
+        <div><div class="setting-title">أذونات الأعضاء</div><div class="setting-sub">مين يقدر يرسل ويضيف أعضاء</div></div>
+        <span class="chevron">‹</span>
+      </div>
+      <div class="setting-row" id="cinfo-invitelinks-row">
+        <span class="setting-icon ic-teal" data-icon="link"></span>
+        <div><div class="setting-title">روابط الدعوة</div><div class="setting-sub">نسخ ومشاركة رابط الانضمام</div></div>
+        <span class="chevron">‹</span>
+      </div>
+    </div>
+
+    <!-- طلبات الانضمام المعلّقة (للأدمن فقط) -->
+    <div id="cinfo-pending-block" class="cinfo-section hidden">
+      <p class="section-label">طلبات انضمام معلّقة (<span id="cinfo-pending-count">0</span>)</p>
+      <div id="cinfo-pending-list"></div>
+    </div>
+
+    <!-- قائمة الأعضاء -->
+    <div class="cinfo-section">
+      <p class="section-label" id="cinfo-members-label">الأعضاء</p>
+      <div id="cinfo-members-list"></div>
+    </div>
+
+    <button class="setting-row danger-row" id="cinfo-report-row">
+      <span class="setting-icon ic-red" data-icon="flag"></span>
+      <div><div class="setting-title">الإبلاغ عن هذا المجتمع</div></div>
+    </button>
+    <button class="setting-row danger-row" id="cinfo-leave-row">
+      <span class="setting-icon ic-red" data-icon="logout"></span>
+      <div><div class="setting-title" id="cinfo-leave-label">مغادرة</div></div>
+    </button>
+  </div>
+</div>
+
+<!-- ===== الأدمنية — قائمة + إضافة ===== -->
+<div id="admins-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الأدمنية</h2>
+  </header>
+  <div class="cinfo-body">
+    <div class="setting-row" id="admins-add-row">
+      <span class="setting-icon ic-blue" data-icon="plus"></span>
+      <div><div class="setting-title">إضافة أدمن</div><div class="setting-sub">اختر عضواً وحدد صلاحياته</div></div>
+    </div>
+    <p class="section-label">الأدمنية الحاليون</p>
+    <div id="admins-list"></div>
+  </div>
+</div>
+
+<!-- ===== اختيار عضو ليصير أدمن ===== -->
+<div id="admin-pick-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>اختر عضواً</h2>
+  </header>
+  <div id="admin-pick-list" class="chat-list"></div>
+</div>
+
+<!-- ===== صلاحيات أدمن — تبديل دقيق مثل تليكرام ===== -->
+<div id="admin-perms-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>صلاحيات الأدمن</h2>
+  </header>
+  <div class="cinfo-body">
+    <div class="cinfo-hero" style="padding-top:20px">
+      <img id="admin-perms-avatar" class="header-avatar" style="width:64px;height:64px;border-radius:20px" src="" alt="">
+      <div class="cinfo-name" id="admin-perms-name"></div>
+    </div>
+    <p class="section-label">ماذا يمكن لهذا الأدمن أن يفعل؟</p>
+    <div class="setting-row"><div><div class="setting-title">تغيير معلومات المجموعة</div></div><label class="toggle"><input type="checkbox" id="perm-changeInfo"><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">حذف رسائل الآخرين</div></div><label class="toggle"><input type="checkbox" id="perm-deleteMessages"><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">حظر وإزالة الأعضاء</div></div><label class="toggle"><input type="checkbox" id="perm-banUsers"><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">الدعوة عبر الروابط</div></div><label class="toggle"><input type="checkbox" id="perm-inviteUsers" checked><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">تثبيت الرسائل</div></div><label class="toggle"><input type="checkbox" id="perm-pinMessages"><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">تعيين أدمنية جدد</div></div><label class="toggle"><input type="checkbox" id="perm-addAdmins"><span class="knob"></span></label></div>
+    <div class="field" style="padding:16px 20px"><label>لقب مخصص (اختياري)</label><input id="admin-title-input" type="text" maxlength="16" placeholder="مثال: مشرف"></div>
+    <button id="admin-perms-save" class="primary-btn" style="margin:12px auto">حفظ الصلاحيات</button>
+    <button class="setting-row danger-row" id="admin-perms-remove">
+      <span class="setting-icon ic-red" data-icon="ban"></span>
+      <div><div class="setting-title">إزالة صلاحيات الأدمن</div></div>
+    </button>
+  </div>
+</div>
+
+<!-- ===== أذونات الأعضاء الافتراضية (الكروب فقط) ===== -->
+<div id="group-perms-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>أذونات الأعضاء</h2>
+  </header>
+  <div class="cinfo-body">
+    <p class="section-label">ما يقدر عليه الأعضاء العاديون افتراضياً</p>
+    <div class="setting-row"><div><div class="setting-title">إرسال الرسائل</div></div><label class="toggle"><input type="checkbox" id="gperm-sendMessages" checked><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">إضافة أعضاء جدد</div></div><label class="toggle"><input type="checkbox" id="gperm-addMembers" checked><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">تثبيت الرسائل</div></div><label class="toggle"><input type="checkbox" id="gperm-pinMessages"><span class="knob"></span></label></div>
+    <div class="setting-row"><div><div class="setting-title">تغيير معلومات المجموعة</div></div><label class="toggle"><input type="checkbox" id="gperm-changeInfo"><span class="knob"></span></label></div>
+  </div>
+</div>
+
+<!-- ===== روابط الدعوة والمعرف ===== -->
+<div id="invitelinks-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>روابط الدعوة والمعرف</h2>
+  </header>
+  <div class="cinfo-body">
+    <!-- المعرف العام (للمالك فقط) -->
+    <div id="il-username-block" class="hidden">
+      <p class="section-label">المعرف العام</p>
+      <div class="field" style="padding:0 20px">
+        <input id="il-username-input" type="text" maxlength="24" placeholder="username" dir="ltr" style="text-align:left">
+        <span class="field-hint">تغيير المعرف يفرّغ المعرف القديم فوراً ليصير متاحاً لغيرك.</span>
+      </div>
+      <button id="il-username-save" class="primary-btn" style="margin:10px auto 4px">حفظ المعرف</button>
+    </div>
+
+    <p class="section-label" style="margin-top:18px">الرابط الرئيسي (دائم)</p>
+    <div class="invite-link-box">
+      <span id="il-invite-link" class="invite-link-text" dir="ltr"></span>
+      <button id="il-invite-copy" class="small-btn">نسخ</button>
+    </div>
+    <span class="field-hint" style="padding:0 20px">أي شخص يفتح هذا الرابط ينضم مباشرة (أو يرسل طلب انضمام إذا الموافقة مفعّلة).</span>
+
+    <div class="cinfo-section" style="margin-top:14px">
+      <p class="section-label">روابط مؤقتة</p>
+      <div class="setting-row" id="il-temp-create-row">
+        <span class="setting-icon ic-teal" data-icon="timer"></span>
+        <div><div class="setting-title">إنشاء رابط مؤقت</div><div class="setting-sub">صالح 24 ساعة فقط، وينتهي تلقائياً</div></div>
+      </div>
+      <div id="il-temp-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== خيارات عضو (أدمن) ===== -->
+<div id="member-action-sheet" class="sheet hidden">
+  <button data-member-act="promote"><i class="btn-ico" data-icon="star"></i>ترقية لأدمن</button>
+  <button data-member-act="edit-admin"><i class="btn-ico" data-icon="gear"></i>تعديل صلاحيات الأدمن</button>
+  <button data-member-act="remove"><i class="btn-ico" data-icon="door"></i>إزالة من المجموعة</button>
+  <button data-member-act="ban" class="danger"><i class="btn-ico" data-icon="ban"></i>حظر (يمنع العودة)</button>
+</div>
+
+<!-- ===== ملف شخصي لأي مستخدم (مثل تليكرام) ===== -->
+<div id="peer-profile-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>الملف الشخصي</h2>
+  </header>
+  <div class="cinfo-body">
+    <div class="cinfo-hero">
+      <img id="pp-avatar" class="profile-hero-avatar-img" src="" alt="">
+      <div class="cinfo-name" id="pp-name"></div>
+      <div class="cinfo-sub" id="pp-sub"></div>
+    </div>
+    <div class="cinfo-desc hidden" id="pp-about"></div>
+
+    <div class="cinfo-section hidden" id="pp-phone-section">
+      <p class="section-label"><span class="section-dot ic-blue" data-icon="chat"></span>رقم الهاتف</p>
+      <div class="setting-row">
+        <span class="setting-icon ic-blue" data-icon="chat"></span>
+        <div><div class="setting-title" id="pp-phone-value" dir="ltr"></div></div>
+      </div>
+    </div>
+
+    <div class="pp-actions">
+      <button id="pp-message-btn" class="pp-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v11a1 1 0 01-1 1H8l-4 4V5a1 1 0 011-1z"/></svg>
+        رسالة
+      </button>
+      <button id="pp-call-btn" class="pp-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.24 1.02l-2.2 2.2z"/></svg>
+        مكالمة
+      </button>
+      <button id="pp-video-btn" class="pp-action-btn">
+        <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg>
+        فيديو
+      </button>
+    </div>
+
+    <div class="cinfo-section" id="pp-group-actions-section">
+      <p class="section-label">إدارة العضو</p>
+      <div id="pp-group-actions"></div>
+    </div>
+
+    <div class="cinfo-section">
+      <div class="setting-row" id="pp-contact-row" role="button" tabindex="0">
+        <span class="setting-icon ic-teal"><svg viewBox="0 0 24 24"><path d="M15 4H9a5 5 0 000 10h6a5 5 0 000-10zm0 8H9a3 3 0 010-6h6a3 3 0 010 6zm3-3a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span>
+        <div><div class="setting-title">جهة اتصال</div><div class="setting-sub" id="pp-contact-sub">إضافة اسم مخصص يبان عندك بس</div></div>
+        <span class="chevron">‹</span>
+      </div>
+      <div class="setting-row" id="pp-mute-row">
+        <span class="setting-icon ic-orange"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4zm11.5 3a3.5 3.5 0 00-2-3.15v6.3A3.5 3.5 0 0015.5 12z"/></svg></span>
+        <div><div class="setting-title">كتم الإشعارات</div></div>
+        <label class="toggle"><input type="checkbox" id="pp-mute-toggle"><span class="knob"></span></label>
+      </div>
+      <button class="setting-row danger-row" id="pp-report-row">
+        <span class="setting-icon ic-red"><svg viewBox="0 0 24 24"><path d="M5 3v18h2v-7h9l-1.5-3L16 8H7V3H5z"/></svg></span>
+        <div><div class="setting-title">الإبلاغ عن المستخدم</div></div>
+      </button>
+      <button class="setting-row danger-row" id="pp-block-row">
+        <span class="setting-icon ic-red"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 015.7 11L7 6.3A7 7 0 0112 5zM6.3 8L17 18.7A7 7 0 016.3 8z"/></svg></span>
+        <div><div class="setting-title" id="pp-block-label">حظر المستخدم</div></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== لوحة الإدارة — الشاشة الرئيسية ===== -->
+<div id="admin-panel-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2><i class="btn-ico" data-icon="shield"></i>لوحة الإدارة</h2>
+  </header>
+  <div class="cinfo-body">
+    <div class="setting-row" id="admin-row-users">
+      <span class="setting-icon ic-blue" data-icon="users"></span>
+      <div><div class="setting-title">إدارة المستخدمين</div><div class="setting-sub">بحث، حظر، حذف حسابات</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-reports">
+      <span class="setting-icon ic-red" data-icon="flag"></span>
+      <div><div class="setting-title">البلاغات</div><div class="setting-sub" id="admin-reports-count">0</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-verify">
+      <span class="setting-icon ic-teal" data-icon="badge"></span>
+      <div><div class="setting-title">طلبات توثيق الهوية</div><div class="setting-sub" id="admin-verify-count">0</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-totp">
+      <span class="setting-icon ic-teal" data-icon="shield"></span>
+      <div><div class="setting-title">حسابات التحقق بخطوتين</div><div class="setting-sub" id="admin-totp-count">0</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-channels">
+      <span class="setting-icon ic-purple" data-icon="megaphone"></span>
+      <div><div class="setting-title">إدارة القنوات والكروبات</div><div class="setting-sub">حظر أو حذف أي قناة</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-inbox">
+      <span class="setting-icon ic-teal" data-icon="chat"></span>
+      <div><div class="setting-title">الرسائل الواردة</div><div class="setting-sub">محادثات حساب الدعم — رد مباشر</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-broadcast">
+      <span class="setting-icon ic-orange" data-icon="broadcast"></span>
+      <div><div class="setting-title">إذاعة رسالة للجميع</div><div class="setting-sub">تُرسل من حساب الدعم الموثّق</div></div>
+      <span class="chevron">‹</span>
+    </div>
+    <div class="setting-row" id="admin-row-site">
+      <span class="setting-icon ic-blue" data-icon="gear"></span>
+      <div><div class="setting-title">إعدادات الموقع</div><div class="setting-sub">وضع الصيانة، ألوان التطبيق</div></div>
+      <span class="chevron">‹</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== حسابات التحقق بخطوتين ===== -->
+<div id="admin-totp-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>حسابات التحقق بخطوتين</h2>
+  </header>
+  <div id="admin-totp-list" class="cinfo-body"></div>
+</div>
+
+<!-- ===== إدارة المستخدمين ===== -->
+<div id="admin-users-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إدارة المستخدمين</h2>
+  </header>
+  <div class="search-inline"><input id="admin-user-search" type="text" placeholder="ابحث بالاسم أو @المعرف..."></div>
+  <div id="admin-users-list" class="chat-list"></div>
+</div>
+
+<!-- ===== خيارات مستخدم (إدارة) ===== -->
+<div id="admin-user-action-sheet" class="sheet hidden">
+  <button data-admin-act="verify"><i class="btn-ico" data-icon="badge"></i>توثيق الحساب (منح شارة)</button>
+  <button data-admin-act="unverify">إزالة التوثيق</button>
+  <button data-admin-act="remove-totp" class="danger"><i class="btn-ico" data-icon="shield"></i>إزالة التحقق بخطوتين (بعد التأكد من الهوية)</button>
+  <button data-admin-act="ban" class="danger"><i class="btn-ico" data-icon="ban"></i>حظر الحساب</button>
+  <button data-admin-act="unban"><i class="btn-ico" data-icon="check"></i>إلغاء الحظر</button>
+  <button data-admin-act="delete" class="danger"><i class="btn-ico" data-icon="trash"></i>حذف الحساب نهائياً</button>
+</div>
+
+<!-- ===== البلاغات ===== -->
+<div id="admin-reports-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>البلاغات</h2>
+  </header>
+  <div id="admin-reports-list" class="cinfo-body"></div>
+</div>
+
+<!-- ===== طلبات توثيق الهوية ===== -->
+<div id="admin-verify-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>طلبات توثيق الهوية</h2>
+  </header>
+  <div id="admin-verify-list" class="cinfo-body"></div>
+</div>
+
+<!-- ===== إدارة القنوات (إدمن الموقع) ===== -->
+<div id="admin-channels-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إدارة القنوات والكروبات</h2>
+  </header>
+  <div class="search-inline"><input id="admin-channel-search" type="text" placeholder="ابحث عن قناة أو كروب..."></div>
+  <div id="admin-channels-list" class="chat-list"></div>
+</div>
+<div id="admin-channel-action-sheet" class="sheet hidden">
+  <button data-admin-ch-act="ban" class="danger"><i class="btn-ico" data-icon="ban"></i>حظر القناة (تختفي للجميع)</button>
+  <button data-admin-ch-act="unban"><i class="btn-ico" data-icon="check"></i>إلغاء حظر القناة</button>
+  <button data-admin-ch-act="delete" class="danger"><i class="btn-ico" data-icon="trash"></i>حذف نهائي</button>
+</div>
+
+<!-- ===== إذاعة رسالة للجميع ===== -->
+<div id="admin-broadcast-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إذاعة رسالة للجميع</h2>
+  </header>
+  <div class="setup-body">
+    <div class="segmented" id="broadcast-target-seg">
+      <button type="button" class="seg-btn active" data-target="all"><i class="btn-ico" data-icon="globe"></i>للجميع</button>
+      <button type="button" class="seg-btn" data-target="one"><i class="btn-ico" data-icon="user"></i>مستخدم محدد</button>
+    </div>
+    <p class="setup-hint">الرسالة تُرسل لكل مستخدم كأنها محادثة جديدة من حسابك الموثّق. المستخدمون يقدرون يردون عليك مباشرة بنفس المحادثة.</p>
+    <div class="field hidden" id="broadcast-user-field">
+      <label>اختر المستخدم</label>
+      <input id="broadcast-user-search" type="text" placeholder="ابحث بالاسم أو @المعرف..." dir="rtl">
+      <div id="broadcast-user-results" class="chat-list" style="max-height:180px;overflow-y:auto"></div>
+      <span class="field-hint" id="broadcast-selected-user"></span>
+    </div>
+    <div class="field"><label>نص الرسالة</label><input id="broadcast-text" type="text" maxlength="500" placeholder="اكتب رسالة الإذاعة..."></div>
+    <span class="field-hint" id="broadcast-target-count"></span>
+    <button id="broadcast-send-btn" class="primary-btn">إرسال للجميع</button>
+  </div>
+</div>
+
+<!-- ===== إعدادات الموقع ===== -->
+<div id="admin-site-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>إعدادات الموقع</h2>
+  </header>
+  <div class="cinfo-body">
+    <p class="section-label">وضع الصيانة</p>
+    <div class="setting-row">
+      <span class="setting-icon ic-red" data-icon="maintenance"></span>
+      <div><div class="setting-title">تفعيل وضع الصيانة</div><div class="setting-sub">يمنع كل المستخدمين من الدخول عدا حسابك</div></div>
+      <label class="toggle"><input type="checkbox" id="maintenance-toggle"><span class="knob"></span></label>
+    </div>
+    <div class="field" style="padding:12px 20px"><label>رسالة الصيانة</label><input id="maintenance-msg" type="text" placeholder="نعمل على تحسين التطبيق، نرجع بأسرع وقت 🛠️"></div>
+
+    <p class="section-label" style="margin-top:16px">رسالة الترحيب لكل حساب جديد</p>
+    <div class="field" style="padding:6px 20px">
+      <input id="welcome-msg-input" type="text" placeholder="مرحباً فيك بأوروك 👋 ...">
+      <span class="field-hint">تُرسل تلقائياً من حساب الدعم الموثّق وتُثبّت أعلى محادثات كل حساب جديد يسجّل.</span>
+    </div>
+
+    <p class="section-label" style="margin-top:16px">ألوان التطبيق</p>
+    <div class="field" style="padding:6px 20px"><label>اللون الأساسي</label><input id="theme-accent" type="color" value="#2E6BFF"></div>
+    <div class="field" style="padding:6px 20px"><label>اللون الثانوي</label><input id="theme-accent2" type="color" value="#1B4FD6"></div>
+    <button id="site-settings-save" class="primary-btn">حفظ إعدادات الموقع</button>
+    <button id="theme-reset-btn" class="small-btn" style="margin:8px auto">إعادة الألوان الافتراضية</button>
+  </div>
+</div>
+
+<!-- ===== شاشة الصيانة (لغير الإدمن) ===== -->
+<div id="maintenance-screen" class="screen hidden" style="z-index:200">
+  <div class="cinfo-hero" style="height:100%;justify-content:center">
+    <div class="hero-icon" style="--hc:#FF9F43"><i class="hero-ico" data-icon="wrench"></i></div>
+    <div class="cinfo-name">التطبيق تحت الصيانة</div>
+    <p id="maintenance-message-text" style="color:var(--text-2);text-align:center;padding:0 30px;margin-top:8px"></p>
+  </div>
+</div>
+
+<!-- ===== طلب توثيق الهوية (للمستخدم) ===== -->
+<div id="request-verify-screen" class="screen slide hidden">
+  <header class="green-header simple-header">
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <h2>طلب توثيق الحساب</h2>
+  </header>
+  <div class="setup-body" id="verify-form-body">
+    <p class="setup-hint">وثّق حسابك بشارة ✓ زرقاء. ارفع صورة واضحة لهويتك أو وجهك للمراجعة من فريق الدعم.</p>
+    <div class="avatar-edit profile-hero-avatar">
+      <img id="verify-photo-preview" src="" alt="" style="background:var(--surface-2)">
+      <button id="verify-photo-btn" class="avatar-cam"><svg viewBox="0 0 24 24"><path d="M9 3L7.5 5H5a2 2 0 00-2 2v10a2 2 0 002 2h9.5a5.5 5.5 0 01-.4-2H5V7h3.6l1.5-2h3.8l1 1.3A5.5 5.5 0 0117 6V6l-.8-1H15L13.5 3H9zm1.5 6.5a4 4 0 002.6 5.2 5.5 5.5 0 011.9-2.9A4 4 0 0010.5 9.5zM18 13v2h-2v2h2v2h2v-2h2v-2h-2v-2h-2z"/></svg></button>
+      <input type="file" id="verify-photo-input" accept="image/*" hidden>
+    </div>
+    <div class="field"><label>الاسم الكامل</label><input id="verify-fullname" type="text" placeholder="اسمك الحقيقي الكامل"></div>
+    <button id="verify-submit-btn" class="primary-btn">إرسال للمراجعة</button>
+  </div>
+  <div class="setup-body hidden" id="verify-pending-body">
+    <div class="hero-icon" style="--hc:#8E7CF2"><i class="hero-ico" data-icon="hourglass"></i></div>
+    <p class="setup-hint">طلبك قيد المراجعة من فريق الدعم، بيوصلك إشعار بعد الموافقة.</p>
+  </div>
+</div>
+
+<!-- ===== سبب البلاغ ===== -->
+<div id="report-reason-sheet" class="sheet hidden">
+  <button data-reason="سبام أو إعلانات"><i class="btn-ico" data-icon="spam"></i>سبام أو إعلانات</button>
+  <button data-reason="محتوى غير لائق"><i class="btn-ico" data-icon="adult"></i>محتوى غير لائق</button>
+  <button data-reason="تحرش أو إساءة"><i class="btn-ico" data-icon="angry"></i>تحرش أو إساءة</button>
+  <button data-reason="انتحال شخصية"><i class="btn-ico" data-icon="mask"></i>انتحال شخصية</button>
+  <button data-reason="محتوى مخالف للقوانين"><i class="btn-ico" data-icon="scale"></i>محتوى مخالف للقوانين</button>
+  <button data-reason="أخرى"><i class="btn-ico" data-icon="flag"></i>سبب آخر</button>
+</div>
+
 <!-- ===== واجهة المكالمة ===== -->
 <div id="call-overlay" class="call-overlay hidden">
   <video id="remote-video" autoplay playsinline class="hidden"></video>
   <video id="local-video" autoplay playsinline muted class="hidden"></video>
   <audio id="remote-audio" autoplay></audio>
-  <img id="call-avatar" class="call-avatar" src="" alt="">
+  <div class="call-avatar-ring" id="call-avatar-ring">
+    <img id="call-avatar" class="call-avatar" src="" alt="">
+  </div>
   <div id="call-name" class="call-name"></div>
   <div id="call-state" class="call-state"></div>
   <div class="call-actions">
-    <button class="call-btn" id="call-mute-btn" aria-label="كتم">🎙️</button>
-    <button class="call-btn hidden" id="call-cam-btn" aria-label="كاميرا">📷</button>
-    <button class="call-btn hangup" id="call-hangup-btn" aria-label="إنهاء">📵</button>
+    <div class="call-btn-col">
+      <button class="call-btn" id="call-mute-btn" aria-label="كتم">
+        <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V6a3 3 0 00-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24"><path d="M19 11h-2a5 5 0 01-.34 1.8l1.45 1.45A6.96 6.96 0 0019 11zM4.27 3L3 4.27l6 6V11a3 3 0 003 3c.13 0 .25 0 .37-.03l1.62 1.62A4.98 4.98 0 0112 16a5 5 0 01-5-5H5a7 7 0 006 6.92V21h2v-3.08c.91-.13 1.76-.44 2.51-.9L19.73 21 21 19.73 4.27 3zM15 11.16L9.84 6H12a3 3 0 013 3v2.16z"/></svg>
+      </button>
+      <span class="call-btn-label" id="call-mute-label">كتم</span>
+    </div>
+    <div class="call-btn-col">
+      <button class="call-btn" id="call-speaker-btn" aria-label="السماعة">
+        <svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24"><path d="M3 10v4h4l5 5V5L7 10H3zm12.5 2c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C19.15 14.68 19.5 13.39 19.5 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zm-9.14-9.14L5.27 4 3 6.27l3.7 3.7L3 10v4h4l5 5v-6.17l4.18 4.18c-.49.37-1.02.68-1.61.91v2.06a8.94 8.94 0 003.32-1.71L21.73 21 23 19.73 8.86 5.59l-2.5-2.5z"/></svg>
+      </button>
+      <span class="call-btn-label" id="call-speaker-label">السماعة</span>
+    </div>
+    <div class="call-btn-col hidden" id="call-cam-col">
+      <button class="call-btn" id="call-cam-btn" aria-label="كاميرا">
+        <svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24"><path d="M21 6.5l-4 4V7a1 1 0 00-1-1H9.83l2 2H16v3.17l1.31 1.31L21 16v-3.17L24 16v-11l-3 3v-.5zM3.27 2L2 3.27 4.73 6H4a1 1 0 00-1 1v10a1 1 0 001 1h12c.2 0 .39-.06.54-.16l1.19 1.19L19 20.73 3.27 2zM6 8.83L12.17 15H6V8.83z"/></svg>
+      </button>
+      <span class="call-btn-label">كاميرا</span>
+    </div>
+    <div class="call-btn-col hidden" id="call-flip-col">
+      <button class="call-btn" id="call-flip-btn" aria-label="تبديل الكاميرا">
+        <svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 015 5 5 5 0 01-.5 2.2l1.47 1.47A7 7 0 0019 12a7 7 0 00-7-7zm0 12a5 5 0 01-5-5c0-.78.18-1.53.5-2.2L6.03 8.33A7 7 0 005 12a7 7 0 007 7v3l4-4-4-4v3z"/></svg>
+      </button>
+      <span class="call-btn-label">تبديل</span>
+    </div>
+    <div class="call-btn-col" id="call-screenshare-col">
+      <button class="call-btn" id="call-screenshare-btn" aria-label="مشاركة الشاشة">
+        <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 16V6h16v10.01L4 16z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24"><path d="M21.9 21.9l-1.4 1.4L18.6 21.4A2 2 0 0120 19.4V6.4L21.9 21.9zM4 4.27L2.27 6 4 7.73V16c0 1.1.9 2 2 2H4v2h13.73l1.86 1.86 1.41-1.41L4.27 4.27zM20 6v9.73l-2-2V6H8.27l-2-2H20a2 2 0 012 2z"/></svg>
+      </button>
+      <span class="call-btn-label">مشاركة</span>
+    </div>
+    <div class="call-btn-col">
+      <button class="call-btn hangup" id="call-hangup-btn" aria-label="إنهاء">
+        <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 01-.29-.71c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 3.66c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85a.996.996 0 01-.56-.9v-3.1A17.6 17.6 0 0012 9z" transform="rotate(135 12 12)"/></svg>
+      </button>
+      <span class="call-btn-label">إنهاء</span>
+    </div>
   </div>
 </div>
 
 <!-- ===== بانر مكالمة واردة ===== -->
 <div id="incoming-banner" class="incoming-banner hidden">
-  <img id="incoming-avatar" src="" alt="">
+  <div class="incoming-avatar-wrap">
+    <img id="incoming-avatar" src="" alt="">
+  </div>
   <div class="incoming-info">
     <div class="incoming-name" id="incoming-name"></div>
     <div class="incoming-type" id="incoming-type"></div>
   </div>
   <div class="incoming-actions">
-    <button class="incoming-decline" id="incoming-decline">📵</button>
-    <button class="incoming-accept" id="incoming-accept">📞</button>
+    <button class="incoming-decline" id="incoming-decline" aria-label="رفض">
+      <svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 01-.29-.71c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 3.66c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85a.996.996 0 01-.56-.9v-3.1A17.6 17.6 0 0012 9z" transform="rotate(135 12 12)"/></svg>
+    </button>
+    <button class="incoming-accept" id="incoming-accept" aria-label="رد">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+    </button>
   </div>
 </div>
 
 <!-- ===== خيارات صف المحادثة (تثبيت/كتم) ===== -->
 <div id="chatrow-sheet" class="sheet hidden">
-  <button data-row-act="pin">📌 تثبيت المحادثة</button>
-  <button data-row-act="mute">🔇 كتم المحادثة</button>
-  <button data-row-act="archive">🗂️ أرشفة المحادثة</button>
+  <button data-row-act="pin"><i class="btn-ico" data-icon="pin"></i>تثبيت المحادثة</button>
+  <button data-row-act="mute"><i class="btn-ico" data-icon="sound"></i>كتم المحادثة</button>
+  <button data-row-act="archive"><i class="btn-ico" data-icon="archive"></i>أرشفة المحادثة</button>
+  <button data-row-act="delete" class="danger"><i class="btn-ico" data-icon="trash"></i>حذف المحادثة</button>
 </div>
 
 <!-- ===== الشروط والسياسات ===== -->
 <div id="policies-screen" class="screen slide hidden">
   <header class="green-header simple-header">
-    <button class="icon-btn back-btn" data-back><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
+    <button class="icon-btn back-btn" data-back aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4v-2z"/></svg></button>
     <h2>الشروط وسياسة الخصوصية</h2>
   </header>
   <div class="policy-body">
@@ -457,16 +2766,414 @@
 </div>
 
 <!-- ===== Toast ===== -->
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="app-toast hidden"></div>
+
+<!-- ==== قائمة الخيارات (الدعم) — مستوى أعلى مثل بقية القوائم ==== -->
+<div id="welcome-menu-sheet" class="sheet hidden">
+        <div class="sheet-title">خيارات إضافية</div>
+        <button class="setting-row" id="open-support-btn">
+          <span class="setting-icon ic-teal" data-icon="chat"></span>
+          <div><div class="setting-title">تواصل مع الدعم</div><div class="setting-sub">الدعم متوفر ٢٤ ساعة</div></div>
+        </button>
+      </div>
+
+<!-- ==== تواصل مع الدعم ==== -->
+<!-- ===== نموذج طلب استرداد التحقق بخطوتين (بوت أسئلة) ===== -->
+<div id="totp-recovery-sheet" class="sheet hidden">
+  <div class="sheet-title">🔐 طلب استرداد الحساب</div>
+  <p class="link-device-hint" style="padding:0 20px 10px">جاوب على هالأسئلة حتى يتأكد فريق الدعم من هويتك بسرعة — كل معلومة تساعد.</p>
+
+  <div id="totp-recovery-form" class="sec-field-group">
+    <label class="totp-rq-label">اسمك الكامل</label>
+    <input id="rq-name" type="text" class="input-plain" placeholder="اسمك بالظبط">
+
+    <label class="totp-rq-label">معرّفك (username)</label>
+    <input id="rq-username" type="text" class="input-plain" dir="ltr" style="text-align:left" placeholder="username">
+
+    <label class="totp-rq-label">رقم هاتفك المسجّل بالحساب</label>
+    <input id="rq-phone" type="tel" class="input-plain" dir="ltr" style="text-align:left" placeholder="+964...">
+
+    <label class="totp-rq-label">تتذكر تقريباً متى سوّيت الحساب؟</label>
+    <input id="rq-joindate" type="text" class="input-plain" placeholder="مثال: بداية هذي السنة، قبل شهرين...">
+
+    <label class="totp-rq-label">أي جهاز/نظام تستخدم عادة للدخول؟</label>
+    <input id="rq-device" type="text" class="input-plain" placeholder="مثال: آيفون، سامسونج، كمبيوتر ويندوز...">
+
+    <label class="totp-rq-label">وش صار بالضبط؟ (اختياري)</label>
+    <textarea id="rq-details" class="support-textarea" rows="3" placeholder="فقدت الجهاز، حذفت التطبيق بالغلط..."></textarea>
+
+    <button id="totp-recovery-send-btn" class="primary-btn" style="margin-top:6px">إرسال الطلب للدعم</button>
+    <div id="totp-recovery-msg" class="email-login-msg hidden"></div>
+  </div>
+
+  <div id="totp-recovery-done" class="totp-rq-done hidden">
+    <div class="hero-icon" style="--hc:#26C6A6"><i class="hero-ico" data-icon="check"></i></div>
+    <h3 class="twofa-title">تم إرسال طلبك ✓</h3>
+    <p class="twofa-desc">فريق الدعم بيراجع المعلومات ويتواصل معك بأقرب وقت. تقدر تسكّر هالنافذة الحين.</p>
+    <button type="button" class="primary-btn" data-close-sheet>تمام</button>
+  </div>
+</div>
+
+<div id="support-sheet" class="sheet hidden">
+        <div class="sheet-title">تواصل مع الدعم</div>
+        <p class="link-device-hint" style="padding:0 20px 10px">اكتب رسالتك وبيتواصل معك فريق الدعم بأقرب وقت (متوفر ٢٤ ساعة).</p>
+        <textarea id="support-message" class="support-textarea" rows="4" placeholder="وش المشكلة أو الاستفسار؟"></textarea>
+        <button id="support-send-btn" class="email-btn" style="margin:12px 20px;width:calc(100% - 40px)">إرسال</button>
+        <div id="support-msg" class="email-login-msg hidden"></div>
+      </div>
+
 <div id="sheet-backdrop" class="sheet-backdrop hidden"></div>
 
 <!-- Firebase (compat) -->
+<script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<!-- مكتبة رسم رمز QR — محلية بالكامل (vendor-qrcode.js)، ما تعتمد على أي
+     رابط خارجي، تشتغل حتى لو أدوات حماية بالمتصفح تحجب روابط CDN -->
+<script src="vendor-qrcode.js?v=1"></script>
+<script type="module">
+  // عميل Vercel Blob للرفع المباشر من المتصفح — نحمّله كوحدة صغيرة منفصلة
+  // ونعرضه كدالة عامة، حتى ما نضطر نحوّل app.js كامل لوحدة ES module
+  import { upload } from "https://esm.sh/@vercel/blob@0.27.1/client";
+  window.vercelBlobUpload = upload;
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="app.js"></script>
+<!-- ===== نافذة تعديل حقل الملف الشخصي (متكيفة: ورقة سفلية بالهاتف، نافذة وسطية بالكمبيوتر) ===== -->
+<div id="field-editor" class="fe-backdrop hidden">
+  <div class="fe-card" role="dialog" aria-modal="true" aria-labelledby="fe-title">
+    <div class="fe-handle"></div>
+    <h3 class="fe-title" id="fe-title">تعديل</h3>
+    <input id="fe-input" type="text" class="fe-input" autocomplete="off">
+    <div class="fe-meta">
+      <span class="fe-hint" id="fe-hint"></span>
+      <span class="fe-counter" id="fe-counter"></span>
+    </div>
+    <div class="fe-actions">
+      <button type="button" class="fe-cancel" id="fe-cancel">إلغاء</button>
+      <button type="button" class="fe-save" id="fe-save">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script src="firebase-config.js?v=20260719-4"></script>
+<script src="ringtones.js?v=20260816-2"></script>
+<script src="app.js?v=20260816-4"></script>
+<script src="enhancements.js?v=20260816-2"></script>
+<script src="ui-fix.js?v=20260816-2"></script>
+<script src="revamp.js?v=20260816-1"></script>
+<script src="quality-layer.js?v=20260816-2"></script>
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║     محرك الإضافات (Enhancement Engine)   ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<script>
+(function(){
+  'use strict';
+
+  /* ── انتظار اختفاء Splash ثم تفعيل كل شيء ── */
+  function waitSplash(){
+    var s = document.getElementById('splash');
+    if(s && !s.classList.contains('fade')){
+      setTimeout(waitSplash, 200);
+      return;
+    }
+    activateAll();
+  }
+
+  function activateAll(){
+    /* تفعيل الكرات */
+    document.querySelectorAll('.ambient-orb').forEach(function(o){
+      o.classList.add('active');
+    });
+
+    /* تفعيل الجسيمات */
+    var c = document.getElementById('particles-canvas');
+    if(c){ c.classList.add('active'); initParticles(c); }
+
+    /* تفعيل التموج */
+    initRipple();
+
+    /* تفعيل الظهور التدريجي */
+    initReveal();
+  }
+
+  /* ── نظام الجسيمات ── */
+  function initParticles(c){
+    var ctx = c.getContext('2d');
+    if(!ctx) return;
+    var ps = [];
+    var PARTICLE_COUNT = 30;
+    var CONNECTION_DIST = 90;
+
+    function resize(){
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for(var i = 0; i < PARTICLE_COUNT; i++){
+      ps.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        r: Math.max(0.4, Math.random() * 1.6),
+        dx: (Math.random() - 0.5) * 0.2,
+        dy: (Math.random() - 0.5) * 0.2,
+        o: Math.random() * 0.35 + 0.08
+      });
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      /* رسم الجسيمات */
+      for(var i = 0; i < ps.length; i++){
+        var p = ps[i];
+        p.x += p.dx;
+        p.y += p.dy;
+        if(p.x < 0) p.x = c.width;
+        if(p.x > c.width) p.x = 0;
+        if(p.y < 0) p.y = c.height;
+        if(p.y > c.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.2, p.r), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(94,169,255,' + p.o + ')';
+        ctx.fill();
+      }
+
+      /* رسم خطوط الربط */
+      for(var i = 0; i < ps.length; i++){
+        for(var j = i + 1; j < ps.length; j++){
+          var dx = ps[i].x - ps[j].x;
+          var dy = ps[i].y - ps[j].y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if(d < CONNECTION_DIST){
+            var alpha = 0.05 * (1 - d / CONNECTION_DIST);
+            ctx.beginPath();
+            ctx.moveTo(ps[i].x, ps[i].y);
+            ctx.lineTo(ps[j].x, ps[j].y);
+            ctx.strokeStyle = 'rgba(94,169,255,' + alpha + ')';
+            ctx.lineWidth = 0.4;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  }
+
+  /* ── نظام التموج (Ripple) ── */
+  function initRipple(){
+    document.addEventListener('click', function(e){
+      var target = e.target.closest(
+        'button, .auth-choice, .setting-row, .icon-btn, ' +
+        '.tab, .email-btn, .primary-btn, .link-btn, .small-btn'
+      );
+      if(!target) return;
+
+      var rect = target.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 2.5;
+      var x = e.clientX - rect.left - size / 2;
+      var y = e.clientY - rect.top - size / 2;
+
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple-effect';
+      ripple.style.cssText =
+        'width:' + size + 'px;' +
+        'height:' + size + 'px;' +
+        'left:' + x + 'px;' +
+        'top:' + y + 'px;';
+      target.appendChild(ripple);
+
+      setTimeout(function(){
+        if(ripple.parentNode) ripple.remove();
+      }, 650);
+    });
+  }
+
+  /* ── نظام الظهور التدريجي (Reveal on View) ── */
+  function initReveal(){
+    if(!('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.reveal-on-view').forEach(function(el){
+      observer.observe(el);
+    });
+  }
+
+  /* ── نظام الإشعارات (Toast) ── */
+  window.showToast = function(msg, type){
+    type = type || 'info';
+
+    var container = document.getElementById('toast-container');
+    if(!container){
+      container = document.createElement('div');
+      container.id = 'toast-container';
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    var icons = {
+      success: '\u2713',
+      error: '\u2715',
+      warning: '\u26A0',
+      info: '\u2139'
+    };
+
+    var toast = document.createElement('div');
+    toast.className = 'toast toast-' + type;
+    toast.innerHTML =
+      '<span class="toast-icon">' + (icons[type] || '\u2139') + '</span>' +
+      '<span>' + msg + '</span>';
+
+    container.appendChild(toast);
+
+    setTimeout(function(){
+      if(toast.parentNode) toast.remove();
+    }, 3600);
+  };
+
+  /* ── بدء التشغيل ── */
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', waitSplash);
+  } else {
+    waitSplash();
+  }
+
+})();
+</script>
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║   لوحة تشخيص مؤقتة — للفحص فقط، تُحذف لاحقاً   ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<div id="debug-panel" style="display:none;position:fixed;inset:auto 0 0 0;max-height:45vh;overflow-y:auto;background:rgba(10,12,18,.97);color:#7CFF9E;font-family:'Courier New',monospace;font-size:11.5px;line-height:1.6;z-index:999999;padding:10px 12px 14px;border-top:2px solid #F5A623;direction:ltr;text-align:left">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;position:sticky;top:0;background:rgba(10,12,18,.97);padding-bottom:6px">
+    <b style="color:#F5A623">🔧 لوحة التشخيص المؤقتة</b>
+    <div>
+      <button id="debug-copy-btn" style="background:#2E6BFF;color:#fff;border:0;padding:4px 10px;border-radius:6px;margin-left:6px;font-size:11px">نسخ السجل</button>
+      <button id="debug-clear-btn" style="background:#333;color:#fff;border:0;padding:4px 10px;border-radius:6px;margin-left:6px;font-size:11px">مسح</button>
+      <button id="debug-close-btn" style="background:#EC6A5E;color:#fff;border:0;padding:4px 10px;border-radius:6px;font-size:11px">إخفاء</button>
+    </div>
+  </div>
+  <div id="debug-log"></div>
+</div>
+<button id="debug-toggle-btn" style="display:none;position:fixed;bottom:14px;left:14px;z-index:999998;width:44px;height:44px;border-radius:50%;background:#F5A623;color:#fff;border:0;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.3)">🔧</button>
+<script>
+(function () {
+  // لوحة تشخيص مؤقتة — تلتقط أي خطأ (JS أو Firebase) وتعرضه بالشاشة مباشرة.
+  // تفعيلها: ?debug=1 بالرابط، أو localStorage.urukDebug='1'، أو زر
+  // "تفعيل وضع التشخيص" بآخر شاشة الإعدادات (window.enableDebugPanel).
+  var panel = document.getElementById("debug-panel");
+  var logEl = document.getElementById("debug-log");
+  var toggleBtn = document.getElementById("debug-toggle-btn");
+  var started = false;
+  function addLine(type, msg) {
+    var color = type === "error" ? "#FF6B6B" : type === "warn" ? "#F5A623" : "#7CFF9E";
+    var time = new Date().toLocaleTimeString("en-GB");
+    var line = document.createElement("div");
+    line.style.cssText = "color:" + color + ";white-space:pre-wrap;word-break:break-word;border-bottom:1px solid #222;padding:4px 0";
+    line.textContent = "[" + time + "] " + type.toUpperCase() + ": " + msg;
+    logEl.appendChild(line);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+  window.enableDebugPanel = function () {
+    try { localStorage.setItem("urukDebug", "1"); } catch (e) {}
+    panel.style.display = "block";
+    toggleBtn.style.display = "block";
+    if (started) { addLine("log", "لوحة التشخيص مفعّلة ✓"); return; }
+    started = true;
+    // التقاط كل خطأ JS غير ملتقط
+    window.addEventListener("error", function (e) {
+      addLine("error", (e.message || "خطأ") + " — " + (e.filename || "") + ":" + (e.lineno || ""));
+    });
+    // التقاط أي Promise مرفوضة بدون catch (أخطاء Firebase/الرفع غالباً هنا)
+    window.addEventListener("unhandledrejection", function (e) {
+      var r = e.reason;
+      var msg = (r && (r.code || r.message)) ? (r.code || "") + " " + (r.message || "") : String(r);
+      addLine("error", "Promise مرفوضة: " + msg);
+    });
+    // نلتقط console.error و console.warn أيضاً (بدون إيقاف عملها الطبيعي بالكونسول)
+    ["error", "warn"].forEach(function (level) {
+      var orig = console[level];
+      console[level] = function () {
+        var parts = Array.prototype.slice.call(arguments).map(function (a) {
+          if (a instanceof Error) return (a.code ? a.code + ": " : "") + a.message;
+          try { return typeof a === "object" ? JSON.stringify(a) : String(a); } catch (e) { return String(a); }
+        });
+        addLine(level, parts.join(" "));
+        orig.apply(console, arguments);
+      };
+    });
+    // نعترض fetch لنسجّل رابط أي طلب شبكة + رمز حالته + نص الرد الفعلي —
+    // هذا يوريها بالضبط شنو يرجّع السيرفر (بدون فتح تبويب Network يدوياً)
+    var origFetch = window.fetch;
+    window.fetch = function () {
+      var url = String(arguments[0] && arguments[0].url ? arguments[0].url : arguments[0]);
+      return origFetch.apply(window, arguments).then(function (res) {
+        res.clone().text().then(function (body) {
+          var short = body.length > 400 ? body.slice(0, 400) + "…" : body;
+          addLine(res.ok ? "log" : "error", "FETCH " + res.status + " " + url + "\n" + short);
+        }).catch(function () {});
+        return res;
+      }).catch(function (err) {
+        addLine("error", "FETCH فشل بالكامل (شبكة/CORS): " + url + " — " + (err && err.message));
+        throw err;
+      });
+    };
+    // اعتراض احتياطي لـ XMLHttpRequest — مكتبات الرفع اللي تدعم تقدّم (progress)
+    // غالباً تستخدم XHR مو fetch، فنغطي الاثنين
+    var OrigXHR = window.XMLHttpRequest;
+    function DebugXHR() {
+      var xhr = new OrigXHR();
+      var reqUrl = "";
+      var origOpen = xhr.open;
+      xhr.open = function (method, url) { reqUrl = method + " " + url; return origOpen.apply(xhr, arguments); };
+      xhr.addEventListener("loadend", function () {
+        var body = "";
+        try { body = String(xhr.responseText || "").slice(0, 400); } catch (e) {}
+        addLine(xhr.status >= 200 && xhr.status < 300 ? "log" : "error", "XHR " + xhr.status + " " + reqUrl + (body ? "\n" + body : ""));
+      });
+      return xhr;
+    }
+    window.XMLHttpRequest = DebugXHR;
+    addLine("log", "لوحة التشخيص جاهزة ✓ — تلتقط كل خطأ + كل طلب شبكة تلقائياً من الآن");
+  };
+  document.getElementById("debug-clear-btn").onclick = function () { logEl.innerHTML = ""; };
+  document.getElementById("debug-close-btn").onclick = function () { panel.style.display = "none"; };
+  document.getElementById("debug-copy-btn").onclick = function () {
+    var text = Array.prototype.map.call(logEl.children, function (l) { return l.textContent; }).join("\n") || "(السجل فاضي)";
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(function () { if (window.toast) toast("تم نسخ السجل ✓"); })
+      .catch(function () {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); if (window.toast) toast("تم نسخ السجل ✓"); } catch (e) {}
+        ta.remove();
+      });
+  };
+  toggleBtn.onclick = function () { panel.style.display = panel.style.display === "none" ? "block" : "none"; };
+
+  var enabled = /[?&]debug=1/.test(location.search);
+  try { if (localStorage.getItem("urukDebug") === "1") enabled = true; } catch (e) {}
+  if (enabled) window.enableDebugPanel();
+})();
+</script>
+
+
+
+
 </body>
 </html>

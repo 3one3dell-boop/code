@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e1621">
+<title>لوحة إدارة أوروك</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="dark">
+
+<!-- ============================================================
+     شاشة تسجيل الدخول (Google) — تظهر قبل التحقق من الصلاحية
+     ============================================================ -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card glass">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <h1>لوحة إدارة أوروك</h1>
+    <p class="login-sub">تسجيل الدخول مخصص لحساب الإدارة فقط</p>
+    <button id="google-login-btn" class="google-btn">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.4l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.3C41.9 35.6 44 30.3 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+      <span>الدخول عبر Google</span>
+    </button>
+    <div id="login-status" class="login-status"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     شاشة رفض الوصول — لغير حساب الإدارة
+     ============================================================ -->
+<div id="denied-screen" class="denied-screen hidden">
+  <div class="glass denied-card">
+    <div class="denied-icon">🔒</div>
+    <h2>لا تملك صلاحية الوصول</h2>
+    <p>هذا الحساب ليس حساب إدارة. سجّل الخروج وجرّب بحساب الإدارة الصحيح.</p>
+    <button id="denied-logout-btn" class="btn btn-ghost">تسجيل الخروج</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     هيكل اللوحة الرئيسي
+     ============================================================ -->
+<div id="app-shell" class="app-shell hidden">
+
+  <!-- الشريط الجانبي -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <div class="brand-logo"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="brand-text"><b>أوروك</b><small>لوحة الإدارة</small></div>
+      </div>
+      <button id="sidebar-close" class="icon-btn only-mobile" aria-label="إغلاق">✕</button>
+    </div>
+
+    <nav class="nav">
+      <a class="nav-item active" data-route="dashboard"><span class="nav-ic">📊</span> لوحة المعلومات</a>
+      <a class="nav-item" data-route="users"><span class="nav-ic">👤</span> المستخدمون</a>
+      <a class="nav-item" data-route="reports"><span class="nav-ic">🚩</span> البلاغات <span id="badge-reports" class="nav-badge hidden">0</span></a>
+      <a class="nav-item" data-route="verify"><span class="nav-ic">✔️</span> طلبات التوثيق <span id="badge-verify" class="nav-badge hidden">0</span></a>
+      <a class="nav-item" data-route="channels"><span class="nav-ic">📢</span> القنوات والكروبات</a>
+      <a class="nav-item" data-route="broadcast"><span class="nav-ic">📨</span> الإذاعة والرسائل</a>
+      <a class="nav-item" data-route="popups"><span class="nav-ic">🔔</span> الإشعارات المنبثقة</a>
+      <a class="nav-item" data-route="support"><span class="nav-ic">💬</span> الدعم والمحادثات</a>
+      <a class="nav-item" data-route="totp-support"><span class="nav-ic">🔐</span> دعم التحقق بخطوتين <span id="badge-totp-support" class="nav-badge hidden">0</span></a>
+      <a class="nav-item" data-route="totp-accounts"><span class="nav-ic">🛡️</span> كل حسابات التحقق بخطوتين</a>
+      <a class="nav-item" data-route="words"><span class="nav-ic">🚫</span> الكلمات المحظورة</a>
+      <a class="nav-item" data-route="settings"><span class="nav-ic">⚙️</span> إعدادات النظام</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="logout-btn" class="btn btn-ghost btn-block">↩︎ تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <div id="sidebar-backdrop" class="backdrop hidden"></div>
+
+  <!-- المنطقة الرئيسية -->
+  <main class="main">
+    <!-- الشريط العلوي -->
+    <header class="topbar glass">
+      <button id="sidebar-open" class="icon-btn only-mobile" aria-label="القائمة">☰</button>
+      <h2 id="page-title">لوحة المعلومات</h2>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" title="تبديل السمة">🌙</button>
+        <div class="admin-chip">
+          <img id="admin-avatar" src="" alt="">
+          <div class="admin-chip-info">
+            <b id="admin-name">—</b>
+            <small id="admin-email">—</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===================== لوحة المعلومات ===================== -->
+      <section id="view-dashboard" class="view">
+        <div class="stat-grid">
+          <div class="stat-card glass"><div class="stat-ic ic-blue">👥</div><div><b id="st-users">—</b><span>إجمالي المستخدمين</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-green">✔️</div><div><b id="st-verified">—</b><span>حسابات موثّقة</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-red">⛔</div><div><b id="st-banned">—</b><span>حسابات محظورة</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-teal">📢</div><div><b id="st-channels">—</b><span>القنوات</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-purple">👨‍👩‍👧</div><div><b id="st-groups">—</b><span>الكروبات</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-orange">🚩</div><div><b id="st-reports">—</b><span>بلاغات مفتوحة</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-cyan">📝</div><div><b id="st-verifreq">—</b><span>طلبات توثيق معلّقة</span></div></div>
+          <div class="stat-card glass"><div class="stat-ic ic-slate">🕒</div><div><b id="st-online">—</b><span>متصل الآن (تقريبي)</span></div></div>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head"><h3>نمو المستخدمين — آخر 30 يوم</h3><button id="chart-reload" class="small-btn">تحديث</button></div>
+          <div class="chart-wrap"><canvas id="growth-chart"></canvas></div>
+          <div id="chart-empty" class="muted-center hidden">لا توجد بيانات كافية بعد.</div>
+        </div>
+
+        <div class="panel glass">
+          <div class="panel-head"><h3>أحدث المستخدمين</h3></div>
+          <div id="recent-users" class="list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== المستخدمون ===================== -->
+      <section id="view-users" class="view hidden">
+        <div class="toolbar glass">
+          <input id="user-search" class="input" placeholder="ابحث بالاسم أو المعرّف @username ...">
+          <div class="seg" id="user-filter">
+            <button class="seg-btn active" data-f="all">الكل</button>
+            <button class="seg-btn" data-f="verified">موثّق</button>
+            <button class="seg-btn" data-f="banned">محظور</button>
+          </div>
+        </div>
+        <div id="users-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== البلاغات ===================== -->
+      <section id="view-reports" class="view hidden">
+        <div class="toolbar glass">
+          <div class="seg" id="report-filter">
+            <button class="seg-btn active" data-f="open">مفتوحة</button>
+            <button class="seg-btn" data-f="resolved">معالَجة</button>
+            <button class="seg-btn" data-f="all">الكل</button>
+          </div>
+          <button id="reports-reload" class="btn btn-ghost">تحديث</button>
+        </div>
+        <div id="reports-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== طلبات التوثيق ===================== -->
+      <section id="view-verify" class="view hidden">
+        <div class="toolbar glass"><span class="muted">طلبات التوثيق المعلّقة</span><button id="verify-reload" class="btn btn-ghost">تحديث</button></div>
+        <div id="verify-list" class="cards-grid"></div>
+      </section>
+
+      <!-- ===================== القنوات والكروبات ===================== -->
+      <section id="view-channels" class="view hidden">
+        <div class="toolbar glass">
+          <input id="channel-search" class="input" placeholder="ابحث باسم القناة أو الكروب ...">
+          <div class="seg" id="channel-filter">
+            <button class="seg-btn active" data-f="all">الكل</button>
+            <button class="seg-btn" data-f="channel">قنوات</button>
+            <button class="seg-btn" data-f="group">كروبات</button>
+          </div>
+        </div>
+        <div id="channels-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== الإذاعة ===================== -->
+      <section id="view-broadcast" class="view hidden">
+        <div class="panel glass">
+          <div class="panel-head"><h3>إرسال رسالة</h3></div>
+          <div class="form-body">
+            <div class="seg block" id="broadcast-target">
+              <button class="seg-btn active" data-t="all">لكل المستخدمين</button>
+              <button class="seg-btn" data-t="one">لمستخدم محدّد</button>
+            </div>
+            <div id="broadcast-one-field" class="hidden">
+              <input id="broadcast-user-search" class="input" placeholder="ابحث عن المستخدم ...">
+              <div id="broadcast-user-results" class="mini-list"></div>
+              <div id="broadcast-selected" class="chosen"></div>
+            </div>
+            <textarea id="broadcast-text" class="input" rows="4" placeholder="نص الرسالة الإذاعية ..."></textarea>
+            <div class="row-between">
+              <span id="broadcast-count" class="muted"></span>
+              <button id="broadcast-send" class="btn btn-primary">إرسال</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h3>سجل آخر الرسائل الإذاعية</h3></div>
+          <div id="broadcast-log" class="list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== الإشعارات المنبثقة ===================== -->
+      <section id="view-popups" class="view hidden">
+        <div class="panel glass">
+          <div class="panel-head"><h3>إشعار منبثق للمستخدمين</h3>
+            <label class="switch"><input type="checkbox" id="popup-active"><span class="slider"></span></label>
+          </div>
+          <div class="form-body">
+            <input id="popup-title" class="input" placeholder="عنوان الإشعار">
+            <textarea id="popup-body" class="input" rows="3" placeholder="نص الإشعار"></textarea>
+            <input id="popup-image" class="input" placeholder="رابط صورة (اختياري)">
+            <div class="grid2">
+              <input id="popup-btn-label" class="input" placeholder="نص زر الإجراء (اختياري)">
+              <input id="popup-btn-url" class="input" placeholder="رابط زر الإجراء (اختياري)">
+            </div>
+            <div class="grid2">
+              <label class="field"><small>يبدأ من</small><input type="datetime-local" id="popup-start" class="input"></label>
+              <label class="field"><small>ينتهي في</small><input type="datetime-local" id="popup-end" class="input"></label>
+            </div>
+            <div class="row-between">
+              <span class="muted">يظهر مرة واحدة لكل مستخدم أثناء فترة التفعيل.</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button id="popup-preview-live" class="btn btn-ghost">👁 معاينة حية</button>
+                <button id="popup-save" class="btn btn-primary">حفظ الإشعار</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h3>معاينة</h3></div>
+          <div id="popup-preview" class="popup-preview"></div>
+        </div>
+      </section>
+
+      <!-- ===================== الدعم والمحادثات ===================== -->
+      <section id="view-support" class="view hidden">
+        <div class="toolbar glass"><span class="muted">محادثات الدعم الواردة لحساب الإدارة</span><button id="support-reload" class="btn btn-ghost">تحديث</button></div>
+        <div id="support-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== دعم التحقق بخطوتين ===================== -->
+      <section id="view-totp-support" class="view hidden">
+        <div class="toolbar glass">
+          <span class="muted">مستخدمون طلبوا مساعدة بالتحقق بخطوتين — تحقّق من الهوية قبل أي إزالة</span>
+          <button id="totp-support-reload" class="btn btn-ghost">تحديث</button>
+        </div>
+        <div id="totp-support-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== كل حسابات التحقق بخطوتين ===================== -->
+      <section id="view-totp-accounts" class="view hidden">
+        <div class="toolbar glass">
+          <span class="muted">كل الحسابات المفعّل فيها التحقق بخطوتين — سجل أجهزة كامل لكل حساب</span>
+          <button id="totp-accounts-reload" class="btn btn-ghost">تحديث</button>
+        </div>
+        <div id="totp-accounts-list" class="list glass"></div>
+      </section>
+
+      <!-- ===================== الدعم (تفاصيل طلب استرداد) ===================== -->
+      <section id="view-totp-ticket" class="view hidden">
+        <div id="totp-ticket-detail"></div>
+      </section>
+
+      <!-- ===================== الكلمات المحظورة ===================== -->
+      <section id="view-words" class="view hidden">
+        <div class="panel glass">
+          <div class="panel-head"><h3>الكلمات المحظورة</h3></div>
+          <div class="form-body">
+            <div class="row-inline">
+              <input id="word-input" class="input" placeholder="أضف كلمة ثم اضغط إضافة ...">
+              <button id="word-add" class="btn btn-primary">إضافة</button>
+            </div>
+            <div id="words-chips" class="chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== الإعدادات ===================== -->
+      <section id="view-settings" class="view hidden">
+        <div class="panel glass">
+          <div class="panel-head"><h3>وضع الصيانة</h3>
+            <label class="switch"><input type="checkbox" id="maintenance-toggle"><span class="slider"></span></label>
+          </div>
+          <div class="form-body">
+            <textarea id="maintenance-msg" class="input" rows="2" placeholder="رسالة الصيانة التي تظهر للمستخدمين"></textarea>
+          </div>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h3>ألوان التطبيق</h3></div>
+          <div class="form-body">
+            <div class="grid2">
+              <label class="field"><small>اللون الأساسي</small><input type="color" id="theme-accent" class="input color" value="#3390EC"></label>
+              <label class="field"><small>اللون الثانوي</small><input type="color" id="theme-accent2" class="input color" value="#00CFE8"></label>
+            </div>
+            <button id="theme-reset" class="small-btn">إرجاع الافتراضي</button>
+          </div>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h3>رسالة الترحيب التلقائية</h3></div>
+          <div class="form-body">
+            <textarea id="welcome-msg" class="input" rows="3" placeholder="رسالة ترحيب المستخدمين الجدد"></textarea>
+          </div>
+        </div>
+        <div class="row-between">
+          <span class="muted">تُطبَّق التغييرات على كل المستخدمين فور الحفظ.</span>
+          <button id="settings-save" class="btn btn-primary">حفظ كل الإعدادات</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Modal عام للتأكيد / التفاصيل -->
+<div id="modal-root" class="modal-root hidden">
+  <div class="modal-backdrop"></div>
+  <div id="modal-card" class="modal-card glass"></div>
+</div>
+
+<!-- Toasts -->
+<div id="toast-root" class="toast-root"></div>
+
+<!-- Firebase SDK (نفس نسخة التطبيق: compat 10.12.2) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
